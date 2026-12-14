@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAS Lab: aerial and ground robots | Yasin Hasanpoor</title>
+  <meta name="description" content="Yasin Hasanpoor: Ph.D. student in Mechanical Engineering at Stevens Institute of Technology. Safe learning-based autonomy for aerial and ground robots.">
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">Yasin Hasanpoor</a><div class="tabs"><a class="tab" href="index.html">About</a><a class="tab" href="education.html">Education</a><div class="drop"><a class="tab on" href="sas-lab.html">Academic Background <span class="caret">&#9662;</span></a><div class="menu"><a href="sas-lab.html">SAS Lab: aerial &amp; ground robots</a><a href="asr-lab.html">ASR Lab: wearable AI</a><a href="teaching.html">Teaching</a></div></div><div class="drop"><a class="tab" href="innodiba.html">Industry Background <span class="caret">&#9662;</span></a><div class="menu"><a href="innodiba.html">Innodiba GmbH</a><a href="solar-robot.html">Solar-panel cleaning robot</a><a href="bioprinter.html">3D bio-printer controller</a></div></div><a class="tab" href="contact.html">Contact</a></div></div></nav>
+<div class="subtabs"><div class="wrap"><a class="on" href="sas-lab.html">SAS Lab: aerial &amp; ground robots</a><a class="" href="asr-lab.html">ASR Lab: wearable AI</a><a class="" href="teaching.html">Teaching</a></div></div>
+<main>
+<header class="band blue pagehero"><div class="wrap herogrid">
+  <div><h1>Safe Autonomous Systems (SAS) Lab</h1><p class="kicker">Graduate Researcher &middot; Stevens Institute of Technology, Hoboken, NJ &middot; Jan. 2025 &ndash; Present</p><p class="lead-w">Safe navigation, safe reinforcement learning, and safety mechanisms that check and correct robot actions and decisions at run time, on aerial and ground robots.</p></div>
+  <div class="heroart" aria-hidden="true"></div>
+</div></header>
+<section class="band sky" id="aerial">
+  <div class="wrap flightgrid">
+    <div class="flighttext">
+      <h2>Aerial robots, phase by phase</h2>
+      <p class="kicker">One complete autonomy pipeline: a small quadrotor reaches its goal through unknown indoor clutter with a single camera</p>
+      <p>Below, the stack is shown as the robot runs it, from the camera image to the motor command. For each phase:
+        what I have built, and how I take it further.</p>
+      <ol class="pipeline">
+        <li><a href="#ph-perception">Perception</a></li><li><a href="#ph-mapping">Mapping &amp; SLAM</a></li>
+        <li><a href="#ph-uncertainty">Uncertainty</a></li><li><a href="#ph-decision">Decision</a></li>
+        <li><a href="#ph-planning">Planning</a></li><li><a href="#ph-safety">Safety</a></li>
+        <li><a href="#ph-deploy">Control &amp; deployment</a></li><li><a href="#ph-eval">Evaluation</a></li>
+      </ol>
+
+      <article class="phase reveal" id="ph-perception"><span class="pnum">1</span><div>
+        <h3>Robot perception</h3><p class="pq">Turn one camera image into distances the robot can use.</p>
+        <div class="pcols"><div><h4>What I have done</h4><ul>
+          <li>Metric depth from a single forward camera with a foundation model (Depth Anything V2).</li>
+          <li>One-time depth calibration, and a floor mask so the ground is not read as an obstacle.</li>
+          <li>Compressed each depth image into five readable range directions, shared by the policy and the safety layers.</li>
+        </ul></div><div><h4>How I take it further</h4><ul>
+          <li>Fuse camera ranges with IMU and, where the robot carries one, LiDAR.</li>
+          <li>Run the same depth pipeline on the VOXL's onboard camera stream.</li>
+        </ul></div></div>
+        <ul class="chips"><li>Depth Anything V2</li><li>Depth calibration</li><li>OpenCV</li><li>Sensor fusion</li></ul>
+      </div></article>
+
+      <article class="phase reveal" id="ph-mapping"><span class="pnum">2</span><div>
+        <h3>Mapping, localization &amp; SLAM</h3><p class="pq">Where am I, and where were the obstacles I can no longer see?</p>
+        <div class="pcols"><div><h4>What I have done</h4><ul>
+          <li>Built a world-frame camera map that keeps obstacles after they leave the image, so a wall beside the drone is
+            not forgotten.</li>
+          <li>Added a short obstacle memory that feeds the policy and the safety layers.</li>
+          <li>Read the VOXL's onboard state-estimate stream into ROS through MAVROS.</li>
+        </ul></div><div><h4>How I take it further</h4><ul>
+          <li>Anchor the map to an onboard visual-inertial / SLAM pose so it stays consistent on real flights.</li>
+          <li>Grow the local map into an occupancy map for longer routes.</li>
+        </ul></div></div>
+        <ul class="chips"><li>World-frame mapping</li><li>Occupancy mapping</li><li>State estimation</li><li>ROS/ROS2</li></ul>
+      </div></article>
+
+      <article class="phase reveal" id="ph-uncertainty"><span class="pnum">3</span><div>
+        <h3>Uncertainty handling</h3><p class="pq">How wrong can the perception be, and what does that cost?</p>
+        <div class="pcols"><div><h4>What I have done</h4><ul>
+          <li>Formulated three perception uncertainties of a single forward camera: range error of monocular depth, narrow
+            field of view, and map erasure of unseen obstacles.</li>
+          <li>Paired each uncertainty with an explicit safety layer around the learned policy.</li>
+          <li>Fitted one depth-error model and used it everywhere: in the memory, the planner and the barrier filter.</li>
+        </ul></div><div><h4>How I take it further</h4><ul>
+          <li>Refit the depth-error model from real flight data, so the bounds match the hardware camera.</li>
+          <li>Use the estimated uncertainty to adapt speed and safety margins online.</li>
+        </ul></div></div>
+        <ul class="chips"><li>Error modelling</li><li>Chance constraints</li><li>Robot perception</li></ul>
+      </div></article>
+
+      <article class="phase reveal" id="ph-decision"><span class="pnum">4</span><div>
+        <h3>Decision making (learned policy)</h3><p class="pq">Which way should the robot move next?</p>
+        <div class="pcols"><div><h4>What I have done</h4><ul>
+          <li>Trained a PPO reinforcement-learning policy that proposes a body velocity toward the goal from the range
+            directions.</li>
+          <li>Training in parallel simulation, with reward shaping, curriculum design and warm-started fine-tuning.</li>
+          <li>Ablations that measure what each design choice actually adds.</li>
+        </ul></div><div><h4>How I take it further</h4><ul>
+          <li>Train with the safety layers in the loop (safe RL), so the policy needs fewer corrections.</li>
+        </ul></div></div>
+        <ul class="chips"><li>PPO</li><li>Stable-Baselines3</li><li>PyTorch</li><li>Reward shaping</li><li>Curriculum design</li></ul>
+      </div></article>
+
+      <article class="phase reveal" id="ph-planning"><span class="pnum">5</span><div>
+        <h3>Planning</h3><p class="pq">Is the proposed motion likely to hit something in the next moments?</p>
+        <div class="pcols"><div><h4>What I have done</h4><ul>
+          <li>Built a collision-probability (chance-constrained) motion-primitive planner that scores short candidate
+            motions and corrects the policy's proposal.</li>
+          <li>The scores use the same fitted depth-error model as the rest of the stack.</li>
+        </ul></div><div><h4>How I take it further</h4><ul>
+          <li>Extend the scorer to a receding-horizon (MPC) formulation over the same collision-probability cost.</li>
+        </ul></div></div>
+        <ul class="chips"><li>Motion primitives</li><li>Collision-probability planning</li><li>MPC</li></ul>
+      </div></article>
+
+      <article class="phase reveal" id="ph-safety"><span class="pnum">6</span><div>
+        <h3>Safety</h3><p class="pq">A last, checkable guarantee before any command reaches the motors.</p>
+        <div class="pcols"><div><h4>What I have done</h4><ul>
+          <li>A composite control-barrier filter with one constraint per obstacle region keeps commands in a safe set, even
+            when the policy or the perception is wrong.</li>
+          <li>Re-implemented a published high-order CBF quadratic-program (HOCBF-QP) safety filter for a velocity-commanded
+            robot as a benchmark.</li>
+          <li>Action shielding, plus velocity and output limits, around every learned policy.</li>
+        </ul></div><div><h4>How I take it further</h4><ul>
+          <li>Carry the barrier filter to the VOXL and the Jackal, with margins for command delay and tracking error.</li>
+        </ul></div></div>
+        <ul class="chips"><li>CBF / HOCBF</li><li>QP safety filters</li><li>Shielding</li></ul>
+      </div></article>
+
+      <article class="phase reveal" id="ph-deploy"><span class="pnum">7</span><div>
+        <h3>Control &amp; deployment (sim-to-real)</h3><p class="pq">From simulation to a real robot.</p>
+        <div class="pcols"><div><h4>What I have done</h4><ul>
+          <li>Brought up the ModalAI VOXL flight stack: ROS&ndash;PX4 communication over MAVROS/MAVLink, onboard camera and
+            state-estimate streams, and offboard velocity/position commands for experimental flights.</li>
+          <li>Built sim-to-real pipelines with ROS/ROS2: policies and safety filters are trained and tested in simulation
+            (gym-pybullet-drones/PyBullet, Gazebo, MuJoCo), then moved to hardware; also used DJI Tello quadrotors.</li>
+        </ul></div><div><h4>How I take it further</h4><ul>
+          <li>Run the complete stack, phases 1 to 6, on the VOXL for closed-loop flight tests.</li>
+          <li>Reuse the same pipeline on the Clearpath Jackal ground robot.</li>
+        </ul></div></div>
+        <ul class="chips"><li>ModalAI VOXL</li><li>PX4</li><li>MAVROS/MAVLink</li><li>Gazebo</li><li>MuJoCo</li><li>DJI Tello</li></ul>
+      </div></article>
+
+      <article class="phase reveal" id="ph-eval"><span class="pnum">8</span><div>
+        <h3>Evaluation</h3><p class="pq">Does a change really help? Decide with data.</p>
+        <div class="pcols"><div><h4>What I have done</h4><ul>
+          <li>Fixed held-out test sets (900+ unseen rooms), paired comparisons against published baselines, statistics
+            corrected for multiple comparisons, and failure-mode analysis.</li>
+          <li>Go/no-go criteria written before each experiment.</li>
+          <li>The full stack reached the goal in <span class="stat">72.0%</span> of cluttered flights (64.7% collision-free),
+            vs. 28.3% for an end-to-end policy on raw RGB and 61.0% for a keep-out filter that trusts camera ranges as exact;
+            71.3% on environments never seen in training.</li>
+        </ul></div><div><h4>How I take it further</h4><ul>
+          <li>Apply the same metrics and go/no-go rules to real flight trials.</li>
+        </ul></div></div>
+        <ul class="chips"><li>Held-out testing</li><li>Statistics</li><li>Git</li><li>YAML configs</li></ul>
+      </div></article>
+    </div>
+
+    <div class="flightlane" aria-hidden="true">
+      <div class="stage">
+        <div class="drone3d" data-mode="lane"></div>
+        <div class="pad"><span>H</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="ground">
+  <div class="wrap">
+    <h2>Ground robots</h2>
+    <p class="kicker">Clearpath Jackal: safe navigation on a real ground robot</p>
+    <div class="cols">
+      <div class="reveal">
+        <p>Alongside the quadrotors, I work on a Clearpath Jackal ground robot for safe navigation, safe RL, and safety
+          mechanisms that check and correct robot actions and decisions at run time.</p>
+        <p>Policies and safety filters are trained and tested in simulation (PyBullet, Gazebo) and then moved to the robot
+          with ROS/ROS2, the same sim-to-real path used for the drones.</p>
+      </div>
+      <div class="reveal"><ul class="chips"><li>ROS/ROS2</li><li>Gazebo</li><li>Safety filters</li><li>Safe RL</li><li>Sim-to-real</li></ul></div>
+    </div>
+    <div class="arena" id="arena">
+      <svg viewBox="0 0 1000 360" role="img" aria-label="Animation: the Jackal drives around traffic cones to a goal flag">
+        <path id="jpath" d="M70,190 C170,40 330,40 400,170 S580,330 660,190 S840,40 930,170" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="3" stroke-dasharray="10 10"/>
+        <path id="jtrail" d="M70,190 C170,40 330,40 400,170 S580,330 660,190 S840,40 930,170" fill="none" stroke="#4fc3f7" stroke-width="4" stroke-linecap="round"/>
+        <g transform="translate(250,240)"><circle r="46" fill="none" stroke="rgba(255,140,70,0.45)" stroke-width="2" stroke-dasharray="6 6"/><rect x="-25" y="-25" width="50" height="50" rx="7" fill="#1e1e1e"/><circle r="21" fill="#f26b1d"/><circle r="14" fill="none" stroke="#fff" stroke-width="4"/><circle r="6" fill="#a63c08"/></g><g transform="translate(530,105)"><circle r="46" fill="none" stroke="rgba(255,140,70,0.45)" stroke-width="2" stroke-dasharray="6 6"/><rect x="-25" y="-25" width="50" height="50" rx="7" fill="#1e1e1e"/><circle r="21" fill="#f26b1d"/><circle r="14" fill="none" stroke="#fff" stroke-width="4"/><circle r="6" fill="#a63c08"/></g><g transform="translate(790,250)"><circle r="46" fill="none" stroke="rgba(255,140,70,0.45)" stroke-width="2" stroke-dasharray="6 6"/><rect x="-25" y="-25" width="50" height="50" rx="7" fill="#1e1e1e"/><circle r="21" fill="#f26b1d"/><circle r="14" fill="none" stroke="#fff" stroke-width="4"/><circle r="6" fill="#a63c08"/></g>
+        <g transform="translate(955,150)"><rect x="-2" y="-30" width="4" height="62" fill="#ddd"/><path d="M2,-30 L38,-20 L2,-10 Z" fill="#4caf50"/>
+          <text x="-20" y="52" fill="#cfd8dc" font-size="16" font-family="system-ui, sans-serif">goal</text></g>
+        <g id="jackalbot"><g transform="scale(0.42)"><g class="jackal-g">
+    <g stroke="#333" stroke-width="2"><rect x="-72" y="-84" width="50" height="22" rx="7" fill="#151515"/><line x1="-64" y1="-82" x2="-64" y2="-64"/><line x1="-55" y1="-82" x2="-55" y2="-64"/><line x1="-46" y1="-82" x2="-46" y2="-64"/><line x1="-37" y1="-82" x2="-37" y2="-64"/><rect x="-72" y="62" width="50" height="22" rx="7" fill="#151515"/><line x1="-64" y1="64" x2="-64" y2="82"/><line x1="-55" y1="64" x2="-55" y2="82"/><line x1="-46" y1="64" x2="-46" y2="82"/><line x1="-37" y1="64" x2="-37" y2="82"/><rect x="26" y="-84" width="50" height="22" rx="7" fill="#151515"/><line x1="34" y1="-82" x2="34" y2="-64"/><line x1="43" y1="-82" x2="43" y2="-64"/><line x1="52" y1="-82" x2="52" y2="-64"/><line x1="61" y1="-82" x2="61" y2="-64"/><rect x="26" y="62" width="50" height="22" rx="7" fill="#151515"/><line x1="34" y1="64" x2="34" y2="82"/><line x1="43" y1="64" x2="43" y2="82"/><line x1="52" y1="64" x2="52" y2="82"/><line x1="61" y1="64" x2="61" y2="82"/></g>
+    <path d="M-100,-56 h188 l14,16 v80 l-14,16 h-188 a10,10 0 0 1 -10,-10 v-92 a10,10 0 0 1 10,-10z" fill="#f2b705" stroke="#a87b00" stroke-width="3"/>
+    <rect x="-92" y="-48" width="176" height="96" rx="7" fill="#2b2b2b"/>
+    <rect x="-8" y="-36" width="64" height="66" rx="3" fill="#222" stroke="#3a3a3a" stroke-width="2"/>
+    <g fill="#555"><circle cx="-70" cy="-38" r="3.5"/><circle cx="-70" cy="38" r="3.5"/><circle cx="-30" cy="-38" r="3.5"/><circle cx="-30" cy="38" r="3.5"/><circle cx="70" cy="-38" r="3.5"/><circle cx="70" cy="40" r="3.5"/><circle cx="0" cy="0" r="3.5"/></g>
+    <line x1="-62" y1="-30" x2="16" y2="-42" stroke="#0e0e0e" stroke-width="5" stroke-linecap="round"/>
+    <line x1="-60" y1="34" x2="18" y2="26" stroke="#0e0e0e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-80,-12 C-40,-30 0,10 40,-6" stroke="#111" stroke-width="2" fill="none"/>
+    <rect x="66" y="-26" width="16" height="40" rx="3" fill="#e3e3e3"/><g stroke="#9a9a9a"><line x1="69" y1="-20" x2="79" y2="-20"/><line x1="69" y1="-14" x2="79" y2="-14"/><line x1="69" y1="-8" x2="79" y2="-8"/><line x1="69" y1="-2" x2="79" y2="-2"/><line x1="69" y1="4" x2="79" y2="4"/><line x1="69" y1="10" x2="79" y2="10"/></g>
+    <rect x="-90" y="-8" width="14" height="32" rx="3" fill="#e3e3e3"/>
+    <circle cx="58" cy="38" r="8" fill="#111" stroke="#444" stroke-width="3"/>
+    <g transform="translate(26,-2)">
+      <ellipse cx="0" cy="0" rx="17" ry="14" fill="#ffd60a" stroke="#d4a900" stroke-width="1.5"/>
+      <circle cx="10" cy="-4" r="10" fill="#ffd60a" stroke="#d4a900" stroke-width="1.5"/>
+      <path d="M18,-6 l9,3 l-9,3z" fill="#ff7a00"/><circle cx="12" cy="-8" r="1.8" fill="#111"/>
+    </g>
+  </g></g></g>
+      </svg>
+      <button class="replay" id="replay" type="button">&#8635; Replay</button>
+    </div>
+    <p class="note">Illustration: the Jackal keeps outside the dashed keep-out circles around each cone.</p>
+  </div>
+</section>
+
+<section class="band light"><div class="wrap reveal">
+  <h2>Selected publications</h2>
+  <ol class="pubs">
+    <li><span class="me">Y. Hasanpoor</span> and H. Jafarnejadsani, &ldquo;Goal-Directed Monocular Navigation for a Micro-Aerial Vehicle in Unknown Indoor
+      Clutter,&rdquo; <span class="venue">IEEE SoutheastCon 2027</span>. <span class="tag">Accepted</span></li>
+    <li><span class="me">Y. Hasanpoor</span> and H. Jafarnejadsani, &ldquo;Uncertainty-Aware Vision-Based Navigation of Aerial Robots with a Single
+      Camera,&rdquo; <span class="venue">IEEE ARSO 2027</span>. <span class="tag">Under review</span></li>
+  </ol>
+  <p class="note-s">A selection; the full, up-to-date list is on <a href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a>.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Yasin Hasanpoor</span>
+  <span><a href="mailto:yhasanpo@stevens.edu">Email</a> &middot; <a href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a> &middot; <a href="https://www.linkedin.com/in/yasin-hasanpoor-366a53179">LinkedIn</a> &middot; <a href="files/Yasin_Hasanpoor_CV.pdf">CV (PDF)</a></span></div></footer>
+<script src="main.js?v=16" defer></script>
+<script src="drone3d.js?v=16" defer></script>
+</body>
+</html>

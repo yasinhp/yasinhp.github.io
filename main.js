@@ -40,26 +40,6 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---- Drone: sticky in its column, tilts with scroll speed ---- */
-  var drone = document.getElementById("scroll-drone");
-  if (drone && !reduce) {
-    var lastY = window.scrollY, tilt = 0, ticking = false;
-    window.addEventListener("scroll", function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var dy = window.scrollY - lastY;
-        lastY = window.scrollY;
-        tilt = Math.max(-10, Math.min(10, dy * 0.4));
-        var sway = Math.sin(window.scrollY / 140) * 6;
-        drone.style.transform = "translateX(" + sway + "px) rotate(" + tilt + "deg)";
-        clearTimeout(drone._settle);
-        drone._settle = setTimeout(function () { drone.style.transform = "translateX(" + sway + "px) rotate(0deg)"; }, 160);
-        ticking = false;
-      });
-    }, { passive: true });
-  }
-
   /* ---- Jackal: drives around the cones when the arena comes into view ---- */
   var jpath = document.getElementById("jpath"), jtrail = document.getElementById("jtrail"),
       jackal = document.getElementById("jackalbot"), replay = document.getElementById("replay");
@@ -136,4 +116,37 @@
     var swept = false;
     onView(document.getElementById("solarsvg"), function () { if (!swept) { swept = true; sweep(); } }, 0.3);
   }
+})();
+
+/* Education carousel: arrows, step buttons, swipe, gentle auto-advance */
+(function () {
+  "use strict";
+  var c = document.getElementById("edu");
+  if (!c) return;
+  var track = c.querySelector(".track"), slides = c.querySelectorAll(".slide"), btns = c.querySelectorAll(".steps-nav button");
+  var i = 0, n = slides.length, timer = null;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function go(k) {
+    i = (k + n) % n;
+    track.style.transform = "translateX(" + (-100 * i) + "%)";
+    slides.forEach(function (s, j) { s.classList.toggle("active", j === i); s.setAttribute("aria-hidden", j !== i); });
+    btns.forEach(function (b, j) { b.classList.toggle("on", j === i); });
+  }
+  function auto() { clearInterval(timer); if (!reduce) timer = setInterval(function () { go(i + 1); }, 7000); }
+  c.querySelector(".prev").addEventListener("click", function () { go(i - 1); auto(); });
+  c.querySelector(".next").addEventListener("click", function () { go(i + 1); auto(); });
+  btns.forEach(function (b) { b.addEventListener("click", function () { go(+b.getAttribute("data-i")); auto(); }); });
+  c.addEventListener("mouseenter", function () { clearInterval(timer); });
+  c.addEventListener("mouseleave", auto);
+  var x0 = null;
+  c.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+  c.addEventListener("pointerup", function (e) {
+    if (x0 === null) return;
+    var dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) { go(i + (dx < 0 ? 1 : -1)); auto(); }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { go(i + 1); auto(); } else if (e.key === "ArrowLeft") { go(i - 1); auto(); }
+  });
+  go(0); auto();
 })();

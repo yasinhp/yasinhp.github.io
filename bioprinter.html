@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D bio-printer controller | Yasin Hasanpoor</title>
+  <meta name="description" content="Yasin Hasanpoor: Ph.D. student in Mechanical Engineering at Stevens Institute of Technology. Safe learning-based autonomy for aerial and ground robots.">
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">Yasin Hasanpoor</a><div class="tabs"><a class="tab" href="index.html">About</a><a class="tab" href="education.html">Education</a><div class="drop"><a class="tab" href="sas-lab.html">Academic Background <span class="caret">&#9662;</span></a><div class="menu"><a href="sas-lab.html">SAS Lab: aerial &amp; ground robots</a><a href="asr-lab.html">ASR Lab: wearable AI</a><a href="teaching.html">Teaching</a></div></div><div class="drop"><a class="tab on" href="innodiba.html">Industry Background <span class="caret">&#9662;</span></a><div class="menu"><a href="innodiba.html">Innodiba GmbH</a><a href="solar-robot.html">Solar-panel cleaning robot</a><a href="bioprinter.html">3D bio-printer controller</a></div></div><a class="tab" href="contact.html">Contact</a></div></div></nav>
+<div class="subtabs"><div class="wrap"><a class="" href="innodiba.html">Innodiba GmbH</a><a class="" href="solar-robot.html">Solar-panel cleaning robot</a><a class="on" href="bioprinter.html">3D bio-printer controller</a></div></div>
+<main>
+<header class="band teal pagehero"><div class="wrap herogrid">
+  <div><h1>3D bio-printer controller</h1><p class="kicker">Built during my M.Sc. in Mechatronics Engineering &middot; Assistive and Social Robotics Lab</p></div>
+  <div class="heroart" aria-hidden="true"><svg viewBox="0 0 420 380" id="printer">
+  <rect x="40" y="20" width="14" height="300" fill="#cfd8dc"/><rect x="366" y="20" width="14" height="300" fill="#cfd8dc"/>
+  <rect x="30" y="20" width="360" height="14" rx="4" fill="#eceff1"/><rect x="60" y="300" width="300" height="20" rx="4" fill="#90a4ae"/>
+  <rect x="80" y="230" width="260" height="70" rx="6" fill="#b2dfdb" opacity="0.35"/>
+  <path id="lattice" fill="none" stroke="#ffe082" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
+    d="M100,250 H320 V262 H100 V274 H320 V286 H100 M112,286 V250 H124 V286 H136 V250 H148 V286 H160 V250 H172 V286 H184 V250 H196 V286 H208 V250 H220 V286 H232 V250 H244 V286 H256 V250 H268 V286 H280 V250 H292 V286 H304 V250"/>
+  <g id="gantry"><rect x="54" y="120" width="312" height="12" rx="3" fill="#eceff1"/></g>
+  <g id="nozzle"><rect x="-22" y="-74" width="44" height="40" rx="6" fill="#37474f"/><rect x="-14" y="-34" width="28" height="22" fill="#e53935"/><path d="M-8,-12 L8,-12 L2,0 L-2,0 Z" fill="#b0bec5"/></g>
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#e0f2f1">
+    <text x="300" y="60">T</text><rect x="314" y="50" width="56" height="10" rx="5" fill="rgba(255,255,255,0.2)"/><rect id="barT" x="314" y="50" width="40" height="10" rx="5" fill="#ff8a65"/><line x1="356" y1="46" x2="356" y2="64" stroke="#fff" stroke-dasharray="2 2"/>
+    <text x="300" y="84">P</text><rect x="314" y="74" width="56" height="10" rx="5" fill="rgba(255,255,255,0.2)"/><rect id="barP" x="314" y="74" width="30" height="10" rx="5" fill="#4fc3f7"/><line x1="350" y1="70" x2="350" y2="88" stroke="#fff" stroke-dasharray="2 2"/>
+    <text x="300" y="104" font-size="10" opacity="0.8">PID &#8594; setpoint</text></g></svg></div>
+</div></header>
+<section class="band white"><div class="wrap cols">
+  <div class="reveal">
+    <p class="lead">A multi-axis 3D bio-printer for soft biomaterials. Printing them well needs the nozzle temperature and
+      the extrusion pressure to stay steady while the nozzle follows the print path. I designed and implemented the
+      printer's control system.</p>
+    <h4 class="sub">How it was built</h4>
+    <ol class="steps"><li><strong>Concept and mechanical design:</strong> mechanical assemblies, enclosures, mounts, and sensor housings in SolidWorks.</li><li><strong>Prototyping:</strong> 3D-printed prototypes, then assembly of the mechanical, sensing, and control subsystems.</li><li><strong>Closed-loop control:</strong> PID control of nozzle temperature and extrusion pressure, coordinated with the multi-axis print trajectory.</li><li><strong>Integration:</strong> sensors, heaters, and pressure actuators wired into one controller.</li><li><strong>Testing:</strong> iterative testing and troubleshooting for stable, repeatable printing.</li></ol>
+  </div>
+  <div class="reveal">
+    <h4 class="sub">Skills I gained</h4>
+    <ul class="chips"><li>PID control</li><li>Temperature &amp; pressure control</li><li>Multi-axis trajectory control</li><li>Sensor&ndash;actuator integration</li><li>SolidWorks</li><li>3D printing &amp; prototyping</li><li>Mechatronic design</li></ul>
+  </div>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Yasin Hasanpoor</span>
+  <span><a href="mailto:yhasanpo@stevens.edu">Email</a> &middot; <a href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a> &middot; <a href="https://www.linkedin.com/in/yasin-hasanpoor-366a53179">LinkedIn</a> &middot; <a href="files/Yasin_Hasanpoor_CV.pdf">CV (PDF)</a></span></div></footer>
+<script src="main.js?v=16" defer></script>
+<script src="drone3d.js?v=16" defer></script>
+</body>
+</html>

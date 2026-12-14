@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASR Lab: wearable AI | Yasin Hasanpoor</title>
+  <meta name="description" content="Yasin Hasanpoor: Ph.D. student in Mechanical Engineering at Stevens Institute of Technology. Safe learning-based autonomy for aerial and ground robots.">
+  <link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="index.html">Yasin Hasanpoor</a><div class="tabs"><a class="tab" href="index.html">About</a><a class="tab" href="education.html">Education</a><div class="drop"><a class="tab on" href="sas-lab.html">Academic Background <span class="caret">&#9662;</span></a><div class="menu"><a href="sas-lab.html">SAS Lab: aerial &amp; ground robots</a><a href="asr-lab.html">ASR Lab: wearable AI</a><a href="teaching.html">Teaching</a></div></div><div class="drop"><a class="tab" href="innodiba.html">Industry Background <span class="caret">&#9662;</span></a><div class="menu"><a href="innodiba.html">Innodiba GmbH</a><a href="solar-robot.html">Solar-panel cleaning robot</a><a href="bioprinter.html">3D bio-printer controller</a></div></div><a class="tab" href="contact.html">Contact</a></div></div></nav>
+<div class="subtabs"><div class="wrap"><a class="" href="sas-lab.html">SAS Lab: aerial &amp; ground robots</a><a class="on" href="asr-lab.html">ASR Lab: wearable AI</a><a class="" href="teaching.html">Teaching</a></div></div>
+<main>
+<header class="band red pagehero"><div class="wrap herogrid">
+  <div><h1>Assistive and Social Robotics (ASR) Lab</h1><p class="kicker">Research Assistant &middot; AI in Medicine, Smart Wearables &amp; Embedded AI &middot; University of Tehran &middot; Jul. 2020 &ndash; May 2023</p></div>
+  <div class="heroart" aria-hidden="true"><svg viewBox="0 0 420 380"><rect x="150" y="10" width="120" height="360" rx="40" fill="#2b2f36"/>
+  <rect x="160" y="10" width="100" height="360" rx="34" fill="#353a42"/><rect x="95" y="105" width="230" height="170" rx="34" fill="#111"/>
+  <rect x="108" y="118" width="204" height="144" rx="24" fill="#0d1b2a"/><clipPath id="screen"><rect x="114" y="150" width="192" height="80"/></clipPath>
+  <g clip-path="url(#screen)"><path class="wave" fill="none" stroke="#ff5c5c" stroke-width="3" stroke-linejoin="round"
+  d="M114,200 h20 l8,-34 l10,52 l8,-22 h14 q10,-8 20,0 h20 l8,-34 l10,52 l8,-22 h14 q10,-8 20,0 h20 l8,-34 l10,52 l8,-22 h14 q10,-8 20,0 h20 l8,-34 l10,52 l8,-22 h14 q10,-8 20,0 h20"/></g>
+  <text x="126" y="142" fill="#9fb3c8" font-size="14" font-family="system-ui, sans-serif">PPG &#183; GSR &#183; ACC</text>
+  <text x="126" y="252" fill="#7CFFB2" font-size="14" font-family="system-ui, sans-serif">on-device CNN</text>
+  <circle cx="290" cy="247" r="6" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/></circle></svg></div>
+</div></header>
+<section class="band white"><div class="wrap cols">
+  <div class="reveal">
+    <h2>Smart stress-tracking wristband</h2>
+    <p>A wristband that tracks a person's stress: an AI classifier fuses PPG, GSR, and accelerometer signals and runs in real
+      time on the wristband's microcontroller, without a phone or cloud (<span class="stat">95.9% accuracy</span>; published in
+      Springer Nature). My M.Sc. thesis was on multimodal physiological signal fusion for deep-neural-network
+      classification.</p>
+    <h4 class="sub">How it was built</h4>
+    <ol class="steps"><li><strong>Sense:</strong> PPG, GSR, and accelerometer signals from the wrist.</li><li><strong>Clean:</strong> preprocessing and fusion pipelines (continuous wavelet transform, Kalman filtering) robust to motion artefacts and sensor noise.</li><li><strong>Learn:</strong> compared CNN, CNN-MLP, and transfer-learning (VGG16) models for stress classification.</li><li><strong>Deploy:</strong> compressed the CNNs to run on low-power microcontrollers (ARM Cortex, ESP32; 2&nbsp;MB Flash) for on-device inference.</li><li><strong>Extend:</strong> contributed to PPG-based respiratory-event estimation.</li></ol>
+  </div>
+  <div class="reveal">
+    <h4 class="sub">Skills I gained</h4>
+    <ul class="chips"><li>Biosignal processing</li><li>Wavelet transform</li><li>Kalman filtering</li><li>Multimodal fusion</li><li>CNNs &amp; transfer learning</li><li>Model compression</li><li>Embedded AI (ARM, ESP32)</li><li>Scientific writing</li></ul>
+    <div class="card light-card">
+      <p>In the same lab I also designed the control system of a multi-axis 3D bio-printer; see
+        <a href="bioprinter.html">3D bio-printer controller</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band light"><div class="wrap reveal">
+  <h2>Selected publications</h2>
+  <ol class="pubs">
+    <li><span class="me">Y. Hasanpoor</span>, B. Tarvirdizadeh, K. Alipour, M. Ghamari, &ldquo;Multimodal Signal Fusion for Stress Detection Using Deep Neural
+      Networks,&rdquo; <span class="venue">Signal, Image and Video Processing</span> (Springer Nature), vol. 19, no. 13, 2025.</li>
+    <li><span class="me">Y. Hasanpoor</span>, A. Rostami, et al., &ldquo;Real-Time Stress Detection via PPG Signals: CWT and CNN on Resource-Constrained
+      Microcontrollers,&rdquo; <span class="venue">IEEE ICEE</span>, 2024.</li>
+    <li><span class="me">Y. Hasanpoor</span> et al., &ldquo;CWT and VGG16 Deep Neural Network for Stress Classification in PPG Signals,&rdquo;
+      <span class="venue">ICCIA</span>, 2023.</li>
+    <li><span class="me">Y. Hasanpoor</span>, K. Motaman, et al., &ldquo;Stress Detection Using PPG Signal and Combined Deep CNN-MLP Network,&rdquo;
+      <span class="venue">ICBME</span>, 2022.</li>
+  </ol>
+  <p class="note-s">A selection; the full, up-to-date list is on <a href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a>.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap"><span>&copy; 2026 Yasin Hasanpoor</span>
+  <span><a href="mailto:yhasanpo@stevens.edu">Email</a> &middot; <a href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a> &middot; <a href="https://www.linkedin.com/in/yasin-hasanpoor-366a53179">LinkedIn</a> &middot; <a href="files/Yasin_Hasanpoor_CV.pdf">CV (PDF)</a></span></div></footer>
+<script src="main.js?v=16" defer></script>
+<script src="drone3d.js?v=16" defer></script>
+</body>
+</html>
