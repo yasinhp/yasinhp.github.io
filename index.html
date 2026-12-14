@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yasin Hasanpoor | Robotics, Safe Autonomy and Reinforcement Learning</title>
+  <meta name="description" content="Yasin Hasanpoor: Ph.D. student in Mechanical Engineering at Stevens Institute of Technology. Safe learning-based autonomy for aerial and ground robots, vision-based navigation, embedded AI and industrial automation.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Yasin Hasanpoor</a>
+    <a class="link" href="#about">About</a>
+    <a class="link" href="#research">Research</a>
+    <a class="link" href="#projects">Projects</a>
+    <a class="link" href="#industry">Industry</a>
+    <a class="link" href="#publications">Publications</a>
+    <a class="link" href="#education">Education</a>
+    <a class="link" href="#teaching">Teaching</a>
+    <a class="link" href="#skills">Skills</a>
+    <a class="link" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ============================ HERO ============================ -->
+<header class="band blue hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Yasin Hasanpoor</h1>
+      <p class="role">Ph.D. Student, Mechanical Engineering, Stevens Institute of Technology<br>
+        Safe Autonomous Systems (SAS) Lab</p>
+      <p class="loc">West New York, NJ, US</p>
+      <div class="links">
+        <a class="btn solid" href="files/Yasin_Hasanpoor_CV.pdf">Download CV (PDF)</a>
+        <a class="btn" href="mailto:yhasanpo@stevens.edu">Email</a>
+        <a class="btn" href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a>
+        <a class="btn" href="https://www.linkedin.com/in/yasin-hasanpoor-366a53179">LinkedIn</a>
+      </div>
+    </div>
+    <img class="float-drone" src="img/voxl-cutout.webp" alt="ModalAI VOXL quadrotor from the SAS Lab, seen from above" width="420" height="486">
+  </div>
+</header>
+
+<!-- ============================ ABOUT ============================ -->
+<section class="band white" id="about">
+  <div class="wrap reveal">
+    <h2>About</h2>
+    <p class="kicker" style="color:var(--muted)">Safe learning-based autonomy, from research to industry to hands-on hardware.</p>
+    <p>I have a background in mechanical engineering and control, and a master's degree in mechatronics engineering
+      that also gave me a solid grounding in electrical engineering.</p>
+    <p>At the <strong>Safe Autonomous Systems (SAS) Lab</strong>, I build safe learning-based autonomy for aerial and
+      ground robots: reinforcement-learning (PPO) policies wrapped by explicit safety layers (control barrier functions,
+      shielding, motion-primitive planning, world-frame mapping), vision-based navigation with a single camera, and
+      sim-to-real deployment on ModalAI VOXL quadrotors and a Clearpath Jackal with ROS/ROS2.</p>
+    <p>Earlier, in the <strong>Assistive and Social Robotics Lab</strong>, I worked on AI in medicine: I built a smart
+      wristband that tracks a person's stress with an AI classifier running on a microcontroller, and I designed the
+      control system of a 3D bio-printer. I also co-designed a solar-panel cleaning robot for desert conditions and spent
+      five years leading industrial automation and equipment-engineering projects for cement and machining plants.</p>
+    <p>My publications cover vision-based navigation and safety for aerial robots, and deep learning on physiological
+      signals for wearable stress monitoring. The up-to-date list is on
+      <a href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a>.</p>
+    <ul class="chips">
+      <li>Safe Reinforcement Learning</li><li>Safe Autonomous Systems</li><li>Aerial and Mobile Robotics</li>
+      <li>Robot Perception</li><li>Sim-to-Real Transfer</li><li>Control Barrier Functions and MPC</li>
+      <li>Embedded AI</li><li>Industrial Automation and Mechatronics</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================ RESEARCH: DRONE ============================ -->
+<section class="band blue" id="research">
+  <div class="wrap cols">
+    <div>
+      <h2>Safe navigation with a single camera</h2>
+      <p class="kicker">Graduate Researcher, Safe Autonomous Systems (SAS) Lab &middot; Jan. 2025 &ndash; Present</p>
+      <p>A small quadrotor flies to a goal through unknown indoor clutter using only one camera. A
+        reinforcement-learning policy proposes the motion; a risk-aware planner and a safety layer check and correct it,
+        so robot commands stay in a safe set even when the policy or the perception is wrong.</p>
+
+      <div class="card reveal">
+        <h3>Monocular navigation for a micro aerial vehicle <span class="tag">IEEE SoutheastCon 2027 &middot; accepted</span></h3>
+        <ul>
+          <li>Designed a layered, camera-only navigation stack: foundation-model metric depth (Depth Anything V2) with
+            one-time depth calibration and a floor mask, compressed into five readable range directions.</li>
+          <li>A PPO reinforcement-learning policy proposes a body velocity; a short obstacle memory, a chance-constrained
+            motion-primitive scorer, and a control-barrier filter then correct it, all using one fitted depth-error model.</li>
+          <li>Reached the goal in <span class="stat">72.0%</span> of cluttered flights (64.7% collision-free) vs. 28.3% for
+            an end-to-end policy trained on raw RGB and 61.0% for a keep-out filter that trusts camera ranges as exact;
+            71.3% on environments never seen in training.</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h3>Uncertainty-aware safety layers <span class="tag">IEEE ARSO 2027 &middot; under review</span></h3>
+        <ul>
+          <li>Formulated three perception uncertainties of a single forward camera (range error of monocular depth, narrow
+            field of view, and map erasure of unseen obstacles) and paired each with an explicit safety layer around a
+            learned policy.</li>
+          <li>Built a collision-probability motion-primitive planner, a world-frame camera map that keeps obstacles after
+            they leave the image, and a composite control-barrier filter with one constraint per obstacle region.</li>
+          <li>Re-implemented a published high-order CBF quadratic-program (HOCBF-QP) safety filter for a
+            velocity-commanded robot as a benchmark.</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h3>From simulation to a real VOXL drone</h3>
+        <ul>
+          <li>Brought up the VOXL flight stack: ROS&ndash;PX4 communication over MAVROS/MAVLink, onboard camera and
+            state-estimate streams, and offboard velocity/position commands for experimental flights.</li>
+          <li>Built sim-to-real pipelines with ROS/ROS2: train and test policies and safety filters in simulation
+            (gym-pybullet-drones/PyBullet, Gazebo, MuJoCo), then move them to hardware; also used DJI Tello quadrotors.</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h3>How I work</h3>
+        <ul>
+          <li><strong>Safety by design:</strong> every learned policy runs inside a checkable safety layer (CBF/HOCBF-QP
+            filters, action shielding, and velocity and output limits).</li>
+          <li><strong>RL training:</strong> PPO in parallel simulation, reward shaping and curriculum design,
+            warm-started fine-tuning, and ablations that measure what each design choice actually adds.</li>
+          <li><strong>Careful evaluation:</strong> fixed held-out test sets (900+ unseen rooms), paired comparisons
+            against published baselines with multiple-comparison-corrected statistics, failure-mode analysis, and
+            go/no-go criteria written before each experiment.</li>
+          <li><strong>Reproducible software:</strong> Python, PyTorch, and Stable-Baselines3 with versioned,
+            config-driven experiments (Git, YAML).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="drone-track" aria-hidden="true">
+      <div class="drone-sticky">
+        <img id="scroll-drone" src="img/voxl-cutout.webp" alt="" width="420" height="486">
+        <div class="cap">ModalAI VOXL quadrotor (PX4), SAS Lab</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ RESEARCH: JACKAL ============================ -->
+<section class="band dark" id="jackal">
+  <div class="wrap">
+    <h2>Ground robot: Clearpath Jackal</h2>
+    <p class="kicker">Safe navigation and run-time safety mechanisms on a real ground robot</p>
+    <div class="cols">
+      <div class="reveal">
+        <p>Alongside the quadrotors, I work on a Clearpath Jackal ground robot for safe navigation, safe RL, and safety
+          mechanisms that check and correct robot actions and decisions at run time. Policies and safety filters are
+          trained and tested in simulation (PyBullet, Gazebo) and then moved to the robot with ROS/ROS2.</p>
+      </div>
+      <div class="reveal">
+        <ul class="chips">
+          <li>ROS/ROS2</li><li>Gazebo</li><li>Safety filters</li><li>Safe RL</li><li>Sim-to-real</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="arena" id="arena">
+      <svg viewBox="0 0 1000 360" role="img" aria-label="Animation: the Jackal drives a short path around traffic cones to a goal flag">
+        <defs>
+          <radialGradient id="cone" cx="50%" cy="45%" r="55%">
+            <stop offset="0" stop-color="#ffb35c"/><stop offset="0.6" stop-color="#f26b1d"/><stop offset="1" stop-color="#c84a0c"/>
+          </radialGradient>
+          <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="6" dy="10" stdDeviation="6" flood-opacity="0.45"/></filter>
+        </defs>
+        <path id="jpath" d="M70,190 C170,40 330,40 400,170 S580,330 660,190 S840,40 930,170" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-dasharray="10 10"/>
+        <path id="jtrail" d="M70,190 C170,40 330,40 400,170 S580,330 660,190 S840,40 930,170" fill="none" stroke="#4fc3f7" stroke-width="4" stroke-linecap="round"/>
+        <g class="cones">
+          <g transform="translate(250,240)" filter="url(#sh)"><circle r="44" fill="none" stroke="rgba(255,120,60,0.35)" stroke-width="2" stroke-dasharray="6 6"/><rect x="-24" y="-24" width="48" height="48" rx="6" fill="#222"/><circle r="20" fill="url(#cone)"/><circle r="13" fill="none" stroke="#fff" stroke-width="4"/><circle r="5" fill="#a63c08"/></g>
+          <g transform="translate(530,105)" filter="url(#sh)"><circle r="44" fill="none" stroke="rgba(255,120,60,0.35)" stroke-width="2" stroke-dasharray="6 6"/><rect x="-24" y="-24" width="48" height="48" rx="6" fill="#222"/><circle r="20" fill="url(#cone)"/><circle r="13" fill="none" stroke="#fff" stroke-width="4"/><circle r="5" fill="#a63c08"/></g>
+          <g transform="translate(790,250)" filter="url(#sh)"><circle r="44" fill="none" stroke="rgba(255,120,60,0.35)" stroke-width="2" stroke-dasharray="6 6"/><rect x="-24" y="-24" width="48" height="48" rx="6" fill="#222"/><circle r="20" fill="url(#cone)"/><circle r="13" fill="none" stroke="#fff" stroke-width="4"/><circle r="5" fill="#a63c08"/></g>
+        </g>
+        <g transform="translate(950,150)">
+          <rect x="-2" y="-30" width="4" height="62" fill="#ddd"/>
+          <path d="M2,-30 L38,-20 L2,-10 Z" fill="#4caf50"/>
+          <text x="-20" y="52" fill="#cfd8dc" font-size="16" font-family="system-ui, sans-serif">goal</text>
+        </g>
+        <g id="jackalbot"><image href="img/jackal-cutout.webp" width="96" height="86" x="-48" y="-43"/></g>
+      </svg>
+      <button class="replay" id="replay" type="button">&#8635; Replay</button>
+    </div>
+    <p class="note">Illustration only: the Jackal (photo from the SAS Lab) on a short path around cones, with dashed
+      keep-out circles.</p>
+
+    <h3 style="margin-top:40px">Robots we work with in the SAS Lab</h3>
+    <div class="gallery">
+      <figure class="reveal"><img src="img/voxl-lab.webp" alt="ModalAI VOXL quadrotor on the lab floor" loading="lazy" width="591" height="530"><figcaption>ModalAI VOXL quadrotor (PX4)</figcaption></figure>
+      <figure class="reveal"><img src="img/micro-quad-lab.webp" alt="Small quadrotor in the lab" loading="lazy" width="591" height="530"><figcaption>A small quadrotor in the lab</figcaption></figure>
+      <figure class="reveal"><img src="img/jackal-lab.webp" alt="Clearpath Jackal in the lab flight arena" loading="lazy" width="900" height="416"><figcaption>Clearpath Jackal ground robot</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROJECTS: WRISTBAND ============================ -->
+<section class="band red" id="projects">
+  <div class="wrap cols rev">
+    <div class="illus reveal" aria-hidden="true">
+      <svg viewBox="0 0 420 380">
+        <rect x="150" y="10" width="120" height="360" rx="40" fill="#2b2f36"/>
+        <rect x="160" y="10" width="100" height="360" rx="34" fill="#353a42"/>
+        <rect x="95" y="105" width="230" height="170" rx="34" fill="#111"/>
+        <rect x="108" y="118" width="204" height="144" rx="24" fill="#0d1b2a"/>
+        <clipPath id="screen"><rect x="114" y="150" width="192" height="80"/></clipPath>
+        <g clip-path="url(#screen)">
+          <path class="wave" fill="none" stroke="#ff5c5c" stroke-width="3" stroke-linejoin="round"
+            d="M114,200 h20 l8,-34 l10,52 l8,-22 h14 q10,-8 20,0 h20 l8,-34 l10,52 l8,-22 h14 q10,-8 20,0 h20 l8,-34 l10,52 l8,-22 h14 q10,-8 20,0 h20 l8,-34 l10,52 l8,-22 h14 q10,-8 20,0 h20"/>
+        </g>
+        <text x="126" y="142" fill="#9fb3c8" font-size="14" font-family="system-ui, sans-serif">PPG &middot; GSR &middot; ACC</text>
+        <text x="126" y="252" fill="#7CFFB2" font-size="14" font-family="system-ui, sans-serif">on-device CNN</text>
+        <circle cx="290" cy="247" r="6" fill="#7CFFB2"><animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/></circle>
+      </svg>
+    </div>
+    <div>
+      <h2>Smart stress-tracking wristband</h2>
+      <p class="kicker">Research Assistant, Assistive and Social Robotics Lab, University of Tehran &middot; Jul. 2020 &ndash; May 2023</p>
+      <p>A wristband that tracks a person's stress: an AI classifier fuses PPG, GSR, and accelerometer signals and runs in
+        real time on the wristband's microcontroller, without a phone or cloud
+        (<span class="stat">95.9% accuracy</span>; published in Springer Nature).</p>
+      <h4 class="sub">How it was built</h4>
+      <ol class="steps">
+        <li><strong>Sense:</strong> PPG, GSR, and accelerometer signals from the wrist.</li>
+        <li><strong>Clean:</strong> preprocessing and fusion pipelines (continuous wavelet transform, Kalman filtering)
+          robust to motion artefacts and sensor noise.</li>
+        <li><strong>Learn:</strong> compared CNN, CNN-MLP, and transfer-learning (VGG16) models for stress
+          classification.</li>
+        <li><strong>Deploy:</strong> compressed the CNNs to run on low-power microcontrollers (ARM Cortex, ESP32;
+          2&nbsp;MB Flash) for on-device inference.</li>
+        <li><strong>Extend:</strong> contributed to PPG-based respiratory-event estimation.</li>
+      </ol>
+      <h4 class="sub">Skills I gained</h4>
+      <ul class="chips">
+        <li>Biosignal processing</li><li>Wavelet transform</li><li>Kalman filtering</li><li>Multimodal fusion</li>
+        <li>CNNs &amp; transfer learning</li><li>Model compression</li><li>Embedded AI (ARM, ESP32)</li><li>Scientific writing</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROJECTS: BIO-PRINTER ============================ -->
+<section class="band teal" id="bioprinter">
+  <div class="wrap cols">
+    <div>
+      <h2>3D bio-printer control system</h2>
+      <p class="kicker">Assistive and Social Robotics Lab, University of Tehran</p>
+      <p>A multi-axis 3D bio-printer for soft biomaterials. Printing them well needs the nozzle temperature and the
+        extrusion pressure to stay steady while the nozzle follows the print path. I designed and implemented the
+        printer's control system.</p>
+      <h4 class="sub">How it was built</h4>
+      <ol class="steps">
+        <li><strong>Concept and mechanical design:</strong> mechanical assemblies, enclosures, mounts, and sensor
+          housings in SolidWorks.</li>
+        <li><strong>Prototyping:</strong> 3D-printed prototypes, then assembly of the mechanical, sensing, and control
+          subsystems.</li>
+        <li><strong>Closed-loop control:</strong> PID control of nozzle temperature and extrusion pressure, coordinated
+          with the multi-axis print trajectory.</li>
+        <li><strong>Integration:</strong> sensors, heaters, and pressure actuators wired into one controller.</li>
+        <li><strong>Testing:</strong> iterative testing and troubleshooting for stable, repeatable printing.</li>
+      </ol>
+      <h4 class="sub">Skills I gained</h4>
+      <ul class="chips">
+        <li>PID control</li><li>Temperature &amp; pressure control</li><li>Multi-axis trajectory control</li>
+        <li>Sensor&ndash;actuator integration</li><li>SolidWorks</li><li>3D printing &amp; prototyping</li><li>Mechatronic design</li>
+      </ul>
+    </div>
+    <div class="illus reveal" aria-hidden="true">
+      <svg viewBox="0 0 420 380" id="printer">
+        <rect x="40" y="20" width="14" height="300" fill="#cfd8dc"/><rect x="366" y="20" width="14" height="300" fill="#cfd8dc"/>
+        <rect x="30" y="20" width="360" height="14" rx="4" fill="#eceff1"/>
+        <rect x="60" y="300" width="300" height="20" rx="4" fill="#90a4ae"/>
+        <rect x="80" y="230" width="260" height="70" rx="6" fill="#b2dfdb" opacity="0.35"/>
+        <path id="lattice" fill="none" stroke="#ffe082" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"
+          d="M100,250 H320 V262 H100 V274 H320 V286 H100 M112,286 V250 H124 V286 H136 V250 H148 V286 H160 V250 H172 V286 H184 V250 H196 V286 H208 V250 H220 V286 H232 V250 H244 V286 H256 V250 H268 V286 H280 V250 H292 V286 H304 V250"/>
+        <g id="gantry"><rect x="54" y="120" width="312" height="12" rx="3" fill="#eceff1"/></g>
+        <g id="nozzle">
+          <rect x="-22" y="-74" width="44" height="40" rx="6" fill="#37474f"/>
+          <rect x="-14" y="-34" width="28" height="22" fill="#e53935"/>
+          <path d="M-8,-12 L8,-12 L2,0 L-2,0 Z" fill="#b0bec5"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="12" fill="#e0f2f1">
+          <text x="300" y="60">T</text><rect x="314" y="50" width="56" height="10" rx="5" fill="rgba(255,255,255,0.2)"/><rect id="barT" x="314" y="50" width="40" height="10" rx="5" fill="#ff8a65"/><line x1="356" y1="46" x2="356" y2="64" stroke="#fff" stroke-dasharray="2 2"/>
+          <text x="300" y="84">P</text><rect x="314" y="74" width="56" height="10" rx="5" fill="rgba(255,255,255,0.2)"/><rect id="barP" x="314" y="74" width="30" height="10" rx="5" fill="#4fc3f7"/><line x1="350" y1="70" x2="350" y2="88" stroke="#fff" stroke-dasharray="2 2"/>
+          <text x="300" y="104" font-size="10" opacity="0.8">PID &rarr; setpoint</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PROJECTS: SOLAR ============================ -->
+<section class="band sand" id="solar">
+  <div class="wrap cols rev">
+    <div class="illus reveal" aria-hidden="true">
+      <svg viewBox="0 0 460 330" id="solarsvg">
+        <g class="spin" style="animation-duration:20s"><circle cx="390" cy="60" r="30" fill="#fff3c4"/>
+          <g stroke="#fff3c4" stroke-width="4" stroke-linecap="round">
+            <line x1="390" y1="12" x2="390" y2="22"/><line x1="390" y1="98" x2="390" y2="108"/><line x1="342" y1="60" x2="352" y2="60"/><line x1="428" y1="60" x2="438" y2="60"/>
+            <line x1="356" y1="26" x2="363" y2="33"/><line x1="417" y1="87" x2="424" y2="94"/><line x1="356" y1="94" x2="363" y2="87"/><line x1="417" y1="33" x2="424" y2="26"/>
+          </g></g>
+        <g transform="translate(20,130)">
+          <rect x="0" y="0" width="420" height="120" rx="6" fill="#163a6b" stroke="#c9d6e8" stroke-width="4"/>
+          <g stroke="#3d6fb0" stroke-width="2">
+            <line x1="70" y1="0" x2="70" y2="120"/><line x1="140" y1="0" x2="140" y2="120"/><line x1="210" y1="0" x2="210" y2="120"/>
+            <line x1="280" y1="0" x2="280" y2="120"/><line x1="350" y1="0" x2="350" y2="120"/>
+            <line x1="0" y1="40" x2="420" y2="40"/><line x1="0" y1="80" x2="420" y2="80"/>
+          </g>
+          <clipPath id="dirty"><rect id="dirtclip" x="0" y="0" width="420" height="120"/></clipPath>
+          <g clip-path="url(#dirty)" fill="#a87a45" opacity="0.85">
+            <rect x="2" y="2" width="416" height="116" fill="#9c7444" opacity="0.45"/>
+            <circle cx="40" cy="30" r="14"/><circle cx="95" cy="85" r="18"/><circle cx="150" cy="40" r="11"/><circle cx="205" cy="95" r="15"/>
+            <circle cx="255" cy="25" r="17"/><circle cx="300" cy="70" r="12"/><circle cx="345" cy="100" r="16"/><circle cx="395" cy="35" r="13"/>
+          </g>
+          <g id="cleaner">
+            <rect x="-6" y="-14" width="44" height="148" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="3"/>
+            <rect x="34" y="-6" width="10" height="132" rx="4" fill="#26c6da"/>
+            <circle cx="16" cy="-14" r="7" fill="#37474f"/><circle cx="16" cy="134" r="7" fill="#37474f"/>
+          </g>
+        </g>
+        <rect x="20" y="270" width="420" height="10" rx="5" fill="rgba(255,255,255,0.3)"/>
+        <rect id="outbar" x="20" y="270" width="120" height="10" rx="5" fill="#fff"/>
+        <text x="20" y="300" fill="#fff" font-size="13" font-family="system-ui, sans-serif">panel output</text>
+      </svg>
+    </div>
+    <div>
+      <h2>Solar-panel cleaning robot</h2>
+      <p class="kicker">Industry project for a private solar-panel manufacturer &middot; 2019</p>
+      <p>In desert, dusty, and muddy sites, dust and mud reduce panel output and manual cleaning is costly. I designed and
+        prototyped a wheeled robot that cleans photovoltaic panels in these conditions.</p>
+      <h4 class="sub">How it was built</h4>
+      <ol class="steps">
+        <li><strong>Problem:</strong> dust and mud on the panels reduced output, and manual cleaning was costly.</li>
+        <li><strong>Mechanical design:</strong> the mechanics of a wheeled cleaning robot.</li>
+        <li><strong>Drive and cleaning mechanism:</strong> designed the drive and the cleaning mechanism of the
+          prototype.</li>
+        <li><strong>Control:</strong> worked on the control of the prototype.</li>
+        <li><strong>Result:</strong> the design won the project for the team.</li>
+      </ol>
+      <h4 class="sub">Skills I gained</h4>
+      <ul class="chips">
+        <li>Mechanical design</li><li>Drive mechanisms</li><li>Mobile robot control</li><li>Prototyping</li><li>Design for harsh environments</li><li>Teamwork</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ INDUSTRY ============================ -->
+<section class="band slate" id="industry">
+  <div class="wrap cols">
+    <div>
+      <h2>Industry experience</h2>
+      <p class="kicker">Technical Team Lead, Industrial Automation &amp; Process Equipment Engineering &middot; Innodiba GmbH, Vienna, Austria &middot; 2019 &ndash; Nov. 2024</p>
+      <p>I led the technical team on engineering projects for <strong>cement plants</strong> and <strong>machining
+        plants</strong>, and led <span class="stat">25+ projects</span> covering mechatronic system design, servo-drive
+        commissioning, sensor&ndash;actuator integration, PLC programming, and industrial robot deployment, which
+        reduced downtime by <span class="stat">30%</span>.</p>
+      <h4 class="sub">How a project ran</h4>
+      <ol class="steps">
+        <li><strong>Analyse:</strong> study the existing process sections and identify bottlenecks and equipment needs.</li>
+        <li><strong>Propose:</strong> equipment selections and complete processing-line configurations.</li>
+        <li><strong>Specify:</strong> equipment specification and supplier and product selection, with equipment and
+          products from Siemens, SEW-Eurodrive, Honeywell, Shell, ABB, and Schneider Electric (drives and gear motors,
+          PLCs and automation components, instrumentation and process control, and industrial lubricants).</li>
+        <li><strong>Deliver:</strong> installation planning, commissioning support, and replacement and after-sales
+          service programmes.</li>
+        <li><strong>Communicate:</strong> technical proposals and reports for clients, and coordination between clients,
+          suppliers, and installation teams.</li>
+      </ol>
+      <h4 class="sub">Skills I gained</h4>
+      <ul class="chips">
+        <li>Team leadership</li><li>PLC programming</li><li>Servo-drive commissioning</li><li>Process-line design</li>
+        <li>Industrial robot deployment</li><li>Technical consulting</li><li>Client &amp; supplier coordination</li>
+      </ul>
+    </div>
+    <div class="illus reveal" aria-hidden="true">
+      <svg viewBox="0 0 400 360">
+        <g class="spin"><path fill="#90a4ae" d="M150,70 l12,0 4,20 a62,62 0 0 1 18,8 l17,-12 9,9 -12,17 a62,62 0 0 1 8,18 l20,4 0,12 -20,4 a62,62 0 0 1 -8,18 l12,17 -9,9 -17,-12 a62,62 0 0 1 -18,8 l-4,20 -12,0 -4,-20 a62,62 0 0 1 -18,-8 l-17,12 -9,-9 12,-17 a62,62 0 0 1 -8,-18 l-20,-4 0,-12 20,-4 a62,62 0 0 1 8,-18 l-12,-17 9,-9 17,12 a62,62 0 0 1 18,-8 z" transform="translate(-6,0)"/><circle cx="150" cy="156" r="22" fill="#1d2736"/></g>
+        <g class="spin rev"><path fill="#ffb74d" d="M262,190 l9,0 3,14 a46,46 0 0 1 13,6 l12,-9 7,7 -9,12 a46,46 0 0 1 6,13 l14,3 0,9 -14,3 a46,46 0 0 1 -6,13 l9,12 -7,7 -12,-9 a46,46 0 0 1 -13,6 l-3,14 -9,0 -3,-14 a46,46 0 0 1 -13,-6 l-12,9 -7,-7 9,-12 a46,46 0 0 1 -6,-13 l-14,-3 0,-9 14,-3 a46,46 0 0 1 6,-13 l-9,-12 7,-7 12,9 a46,46 0 0 1 13,-6 z" transform="translate(-4,0)"/><circle cx="262" cy="244" r="15" fill="#1d2736"/></g>
+        <rect x="40" y="318" width="320" height="16" rx="8" fill="#546e7a"/>
+        <g fill="#cfd8dc"><circle cx="60" cy="326" r="5"/><circle cx="120" cy="326" r="5"/><circle cx="180" cy="326" r="5"/><circle cx="240" cy="326" r="5"/><circle cx="300" cy="326" r="5"/><circle cx="340" cy="326" r="5"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PUBLICATIONS ============================ -->
+<section class="band light" id="publications">
+  <div class="wrap reveal">
+    <h2>Publications</h2>
+    <p class="kicker" style="color:var(--muted)">Vision-based navigation and safety for aerial robots; deep learning on
+      physiological signals for wearable stress monitoring.</p>
+    <p>The up-to-date list is on <a href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a>.</p>
+
+    <div class="card">
+      <h3>Pending</h3>
+      <ol class="pubs">
+        <li><span class="me">Y. Hasanpoor</span> and H. Jafarnejadsani, &ldquo;Goal-Directed Monocular Navigation for a
+          Micro-Aerial Vehicle in Unknown Indoor Clutter,&rdquo; <span class="venue">IEEE SoutheastCon 2027</span>.
+          <span class="tag">Accepted</span></li>
+        <li><span class="me">Y. Hasanpoor</span> and H. Jafarnejadsani, &ldquo;Uncertainty-Aware Vision-Based Navigation
+          of Aerial Robots with a Single Camera,&rdquo; <span class="venue">IEEE ARSO 2027</span>.
+          <span class="tag">Under review</span></li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>Published</h3>
+      <ol class="pubs">
+        <li><span class="me">Y. Hasanpoor</span>, B. Tarvirdizadeh, K. Alipour, M. Ghamari, &ldquo;Multimodal Signal
+          Fusion for Stress Detection Using Deep Neural Networks,&rdquo; <span class="venue">Signal, Image and Video
+          Processing</span> (Springer Nature), vol. 19, no. 13, 2025.</li>
+        <li><span class="me">Y. Hasanpoor</span>, A. Rostami, et al., &ldquo;Real-Time Stress Detection via PPG Signals:
+          CWT and CNN on Resource-Constrained Microcontrollers,&rdquo; <span class="venue">IEEE ICEE</span>, 2024.</li>
+        <li><span class="me">Y. Hasanpoor</span> et al., &ldquo;CWT and VGG16 Deep Neural Network for Stress
+          Classification in PPG Signals,&rdquo; <span class="venue">ICCIA</span>, 2023.</li>
+        <li><span class="me">Y. Hasanpoor</span> et al., &ldquo;Wavelet-Based Analysis of PPG for Stress Detection Using
+          CNNs,&rdquo; <span class="venue">RSI ICRoM</span>, 2023.</li>
+        <li><span class="me">Y. Hasanpoor</span>, K. Motaman, et al., &ldquo;Stress Detection Using PPG Signal and
+          Combined Deep CNN-MLP Network,&rdquo; <span class="venue">ICBME</span>, 2022.</li>
+        <li><span class="me">Y. Hasanpoor</span> et al., &ldquo;Stress Assessment with CNN Using PPG Signals,&rdquo;
+          <span class="venue">RSI ICRoM</span>, 2022.</li>
+        <li>M. Suleman, K. Motaman, <span class="me">Y. Hasanpoor</span>, et al., &ldquo;Respiratory Events Estimation
+          from PPG Signals,&rdquo; <span class="venue">ICBME</span>, 2022.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ EDUCATION ============================ -->
+<section class="band white" id="education">
+  <div class="wrap reveal">
+    <h2>Education</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Ph.D. in Mechanical Engineering</h3>
+        <p class="meta">Stevens Institute of Technology, Hoboken, NJ, US &middot; Jan. 2025 &ndash; Dec. 2028 (expected)</p>
+        <ul>
+          <li>Safe Autonomous Systems (SAS) Lab: safe reinforcement learning, safety filters, vision-based navigation</li>
+          <li>Provost Fellowship, $75,000 (Jan. 2025 &ndash; Jan. 2026)</li>
+          <li>Coursework: Autonomous Mobile Robots, Modern Control Engineering, Introduction to Robotics, Applied Machine Learning</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Graduate Certificate in Robotics and Control</h3>
+        <p class="meta">Stevens Institute of Technology, Hoboken, NJ, US &middot; Jan. 2025 &ndash; May 2026</p>
+      </div>
+      <div class="card">
+        <h3>M.Sc. in Mechatronics Engineering</h3>
+        <p class="meta">University of Tehran, Tehran, Iran &middot; Jul. 2020 &ndash; May 2023</p>
+        <ul>
+          <li>Assistive and Social Robotics Lab, project: AI in medicine (smart stress-tracking wristband)</li>
+          <li>Thesis: Multimodal physiological signal fusion for deep-neural-network classification (published in Springer Nature)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>B.Sc. in Mechanical Engineering</h3>
+        <p class="meta">Iran University of Science and Technology (IUST), Tehran, Iran &middot; Jul. 2016 &ndash; May 2020</p>
+        <ul><li>Focus: dynamics, control systems, mechanical design</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ TEACHING ============================ -->
+<section class="band light" id="teaching">
+  <div class="wrap reveal">
+    <h2>Teaching</h2>
+    <div class="card">
+      <div class="row"><span><strong>Teaching Assistant, ENGR 234: Thermodynamics</strong>, Stevens Institute of Technology</span><span class="when">Jan. 2026 &ndash; May 2026</span></div>
+      <div class="row"><span><strong>Teaching Assistant, Physics II</strong>, University of Tehran</span><span class="when">Jul. 2021 &ndash; Jan. 2022</span></div>
+      <div class="row"><span><strong>Teaching Assistant, Fluid Mechanics II &amp; LTI Control</strong>, IUST</span><span class="when">2019 &ndash; 2020</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SKILLS ============================ -->
+<section class="band white" id="skills">
+  <div class="wrap reveal">
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Reinforcement learning</dt>
+      <dd>PPO, SAC; safe and robust RL, reward and curriculum design, sim-to-real transfer, Stable-Baselines3, Gymnasium</dd>
+      <dt>Safety &amp; control</dt>
+      <dd>Control barrier functions (CBF, HOCBF), QP-based safety filters, shielding, MPC, LQR, PID, trajectory tracking</dd>
+      <dt>Planning &amp; perception</dt>
+      <dd>Motion primitives, collision-probability planning, occupancy/world-frame mapping, monocular metric depth
+        (Depth Anything V2), depth calibration, sensor fusion (camera, IMU, LiDAR), OpenCV</dd>
+      <dt>Robots &amp; hardware</dt>
+      <dd>ModalAI VOXL quadrotors, PX4, MAVROS/MAVLink, Clearpath Jackal, DJI Tello; ARM Cortex, ESP32
+        microcontrollers; sensors, drives, actuators</dd>
+      <dt>Robotics software</dt>
+      <dd>ROS/ROS2, Gazebo, MuJoCo, PyBullet (gym-pybullet-drones), Isaac Sim, MATLAB/Simulink</dd>
+      <dt>Machine learning</dt>
+      <dd>PyTorch, TensorFlow; CNNs, CNN-MLP, transfer learning, multimodal fusion, model compression, on-device inference</dd>
+      <dt>Signal processing</dt>
+      <dd>PPG, GSR, IMU biosignals; continuous wavelet transform, filtering, Kalman filtering</dd>
+      <dt>Industrial automation</dt>
+      <dd>PLCs (Siemens, ABB, Schneider Electric), SEW drives and gear motors, Honeywell instrumentation, servo
+        commissioning, process-line design</dd>
+      <dt>Design &amp; programming</dt>
+      <dd>SolidWorks, mechanical and mechatronic design, prototyping; Python, C/C++, MATLAB, Bash, Git, Linux, LaTeX</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ============================ CONTACT ============================ -->
+<section class="band blue" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="kicker">West New York, NJ, US</p>
+    <div class="links">
+      <a class="btn solid" href="mailto:yhasanpo@stevens.edu">yhasanpo@stevens.edu</a>
+      <a class="btn" href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a>
+      <a class="btn" href="https://www.linkedin.com/in/yasin-hasanpoor-366a53179">LinkedIn</a>
+      <a class="btn" href="files/Yasin_Hasanpoor_CV.pdf">Download CV (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">&copy; 2026 Yasin Hasanpoor</div></footer>
+
+<script src="main.js" defer></script>
+</body>
+</html>

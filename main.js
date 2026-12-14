@@ -1,0 +1,139 @@
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Fade sections in as they enter the viewport */
+  var reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    var ro = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); ro.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(function (el) { ro.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* Run a callback each time an element comes into view */
+  function onView(el, cb, threshold) {
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) { cb(); return; }
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) cb(); });
+    }, { threshold: threshold || 0.4 }).observe(el);
+  }
+
+  /* Animate a point along an SVG path. step(pt, angleDeg, t) is called each frame. */
+  function along(path, duration, step, done) {
+    var len = path.getTotalLength(), t0 = null;
+    function frame(ts) {
+      if (t0 === null) t0 = ts;
+      var t = Math.min(1, (ts - t0) / duration);
+      var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // ease in-out
+      var d = e * len, p = path.getPointAtLength(d);
+      var q = path.getPointAtLength(Math.min(len, d + 1)), r = path.getPointAtLength(Math.max(0, d - 1));
+      var ang = Math.atan2(q.y - r.y, q.x - r.x) * 180 / Math.PI;
+      step(p, ang, e);
+      if (t < 1) requestAnimationFrame(frame); else if (done) done();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---- Drone: sticky in its column, tilts with scroll speed ---- */
+  var drone = document.getElementById("scroll-drone");
+  if (drone && !reduce) {
+    var lastY = window.scrollY, tilt = 0, ticking = false;
+    window.addEventListener("scroll", function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var dy = window.scrollY - lastY;
+        lastY = window.scrollY;
+        tilt = Math.max(-10, Math.min(10, dy * 0.4));
+        var sway = Math.sin(window.scrollY / 140) * 6;
+        drone.style.transform = "translateX(" + sway + "px) rotate(" + tilt + "deg)";
+        clearTimeout(drone._settle);
+        drone._settle = setTimeout(function () { drone.style.transform = "translateX(" + sway + "px) rotate(0deg)"; }, 160);
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* ---- Jackal: drives around the cones when the arena comes into view ---- */
+  var jpath = document.getElementById("jpath"), jtrail = document.getElementById("jtrail"),
+      jackal = document.getElementById("jackalbot"), replay = document.getElementById("replay");
+  if (jpath && jackal) {
+    var jlen = jpath.getTotalLength(), running = false;
+    jtrail.style.strokeDasharray = jlen;
+    function place(p, a) { jackal.setAttribute("transform", "translate(" + p.x + "," + p.y + ") rotate(" + a + ")"); }
+    function drive() {
+      if (running) return;
+      running = true;
+      if (reduce) { place(jpath.getPointAtLength(jlen), 0); jtrail.style.strokeDashoffset = 0; running = false; return; }
+      along(jpath, 5200, function (p, a, e) { place(p, a); jtrail.style.strokeDashoffset = jlen * (1 - e); },
+        function () { running = false; });
+    }
+    place(jpath.getPointAtLength(0), -60);
+    jtrail.style.strokeDashoffset = jlen;
+    var driven = false;
+    onView(document.getElementById("arena"), function () { if (!driven) { driven = true; drive(); } }, 0.5);
+    replay.addEventListener("click", drive);
+  }
+
+  /* ---- Bio-printer: nozzle traces the lattice, T and P bars settle to setpoint ---- */
+  var lattice = document.getElementById("lattice"), nozzle = document.getElementById("nozzle"),
+      gantry = document.getElementById("gantry"), barT = document.getElementById("barT"), barP = document.getElementById("barP");
+  if (lattice && nozzle) {
+    var llen = lattice.getTotalLength(), printing = false;
+    lattice.style.strokeDasharray = llen;
+    lattice.style.strokeDashoffset = llen;
+    function printLoop() {
+      if (printing) return;
+      printing = true;
+      if (reduce) { lattice.style.strokeDashoffset = 0; nozzle.setAttribute("transform", "translate(210,246)"); return; }
+      var tStart = performance.now();
+      along(lattice, 9000, function (p, a, e) {
+        nozzle.setAttribute("transform", "translate(" + p.x + "," + (p.y - 4) + ")");
+        gantry.setAttribute("transform", "translate(0," + (p.y - 4 - 74 - 132) + ")");
+        lattice.style.strokeDashoffset = llen * (1 - e);
+        // simple damped response toward the setpoint (illustrative)
+        var k = (performance.now() - tStart) / 1000;
+        var damp = Math.exp(-1.3 * k) * Math.cos(5 * k);
+        barT.setAttribute("width", Math.max(4, 42 * (1 - damp)));
+        barP.setAttribute("width", Math.max(4, 36 * (1 - damp * 0.9)));
+      }, function () { printing = false; setTimeout(function () { lattice.style.strokeDashoffset = llen; printLoop(); }, 1500); });
+    }
+    nozzle.setAttribute("transform", "translate(100,246)");
+    var started = false;
+    onView(document.getElementById("printer"), function () { if (!started) { started = true; printLoop(); } }, 0.3);
+  }
+
+  /* ---- Solar robot: sweeps the panel, dust disappears behind it ---- */
+  var cleaner = document.getElementById("cleaner"), dirt = document.getElementById("dirtclip"), outbar = document.getElementById("outbar");
+  if (cleaner && dirt) {
+    var sweeping = false;
+    function sweep() {
+      if (sweeping) return;
+      sweeping = true;
+      if (reduce) { dirt.setAttribute("x", 420); dirt.setAttribute("width", 0); outbar.setAttribute("width", 420); return; }
+      var t0 = null, dur = 5000;
+      function frame(ts) {
+        if (t0 === null) t0 = ts;
+        var t = Math.min(1, (ts - t0) / dur), x = t * 400;
+        cleaner.setAttribute("transform", "translate(" + x + ",0)");
+        dirt.setAttribute("x", x + 40);
+        dirt.setAttribute("width", Math.max(0, 420 - x - 40));
+        outbar.setAttribute("width", 120 + 300 * t);
+        if (t < 1) requestAnimationFrame(frame);
+        else setTimeout(function () {
+          cleaner.setAttribute("transform", "translate(0,0)"); dirt.setAttribute("x", 0); dirt.setAttribute("width", 420);
+          outbar.setAttribute("width", 120); sweeping = false; sweep();
+        }, 1800);
+      }
+      requestAnimationFrame(frame);
+    }
+    var swept = false;
+    onView(document.getElementById("solarsvg"), function () { if (!swept) { swept = true; sweep(); } }, 0.3);
+  }
+})();
