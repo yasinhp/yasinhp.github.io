@@ -1,11 +1,14 @@
 """Generate the static pages of yasinhp.github.io (shared nav/footer, one file per tab/subtab)."""
-import os, sys
+import os, json, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from robots import voxl, microquad, jackal, jackal_group, CONE
 
 OUT = os.path.expanduser("~/yasinhp.github.io")
 SCHOLAR = "https://scholar.google.com/citations?user=sS-b1pMAAAAJ"
 LINKEDIN = "https://www.linkedin.com/in/yasin-hasanpoor-366a53179"
+SITE = "https://yasinhp.github.io/"
+GITHUB = "https://github.com/yasinhp"
+PAGES = []
 EMAIL = "yhasanpo@stevens.edu"
 ASSET_V = "16"  # bump after changing style.css / main.js / drone3d.js
 ADDRESS = "Safe Autonomous Systems Lab, Department of Mechanical Engineering<br>Stevens Institute of Technology, Hoboken, NJ 07030, US"
@@ -42,13 +45,36 @@ def subtabs(subs, current):
 def page(fname, title, active, body, sub=None, desc=None):
     desc = desc or ("Yasin Hasanpoor: Ph.D. student in Mechanical Engineering at Stevens Institute of Technology. "
                     "Safe learning-based autonomy for aerial and ground robots.")
+    url = SITE if fname == "index.html" else SITE + fname
+    full_title = ("Yasin Hasanpoor | Ph.D. Student, Safe Autonomous Robots | Stevens Institute of Technology"
+                  if fname == "index.html" else f"{title} | Yasin Hasanpoor")
+    PAGES.append(url)
+    ld = ('<script type="application/ld+json">' + json.dumps({
+        "@context": "https://schema.org", "@type": "Person", "name": "Yasin Hasanpoor", "url": SITE,
+        "image": SITE + "img/yasin-suit.webp", "jobTitle": "Ph.D. Student, Mechanical Engineering",
+        "affiliation": {"@type": "CollegeOrUniversity", "name": "Stevens Institute of Technology"},
+        "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Tehran"},
+                     {"@type": "CollegeOrUniversity", "name": "Iran University of Science and Technology"}],
+        "knowsAbout": ["Safe reinforcement learning", "Autonomous aerial robots", "Control barrier functions",
+                       "Robot perception", "Sim-to-real transfer"],
+        "sameAs": [SCHOLAR, LINKEDIN, GITHUB]}) + '</script>')
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} | Yasin Hasanpoor</title>
+  <title>{full_title}</title>
   <meta name="description" content="{desc}">
+  <meta name="author" content="Yasin Hasanpoor">
+  <link rel="canonical" href="{url}">
+  <meta property="og:type" content="{'profile' if fname == 'index.html' else 'website'}">
+  <meta property="og:title" content="{full_title}">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="{url}">
+  <meta property="og:image" content="{SITE}img/yasin-suit.webp">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230d47a1'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Georgia'%3EYH%3C/text%3E%3C/svg%3E">
+  {ld if fname == 'index.html' else ''}
   <link rel="stylesheet" href="style.css?v={ASSET_V}">
 </head>
 <body>
@@ -58,7 +84,7 @@ def page(fname, title, active, body, sub=None, desc=None):
 {body}
 </main>
 <footer><div class="wrap"><span>&copy; 2026 Yasin Hasanpoor</span>
-  <span><a href="mailto:{EMAIL}">Email</a> &middot; <a href="{SCHOLAR}">Google Scholar</a> &middot; <a href="{LINKEDIN}">LinkedIn</a> &middot; <a href="files/Yasin_Hasanpoor_CV.pdf">CV (PDF)</a></span></div></footer>
+  <span><a href="mailto:{EMAIL}">Email</a> &middot; <a href="{SCHOLAR}">Google Scholar</a> &middot; <a href="{LINKEDIN}">LinkedIn</a> &middot; <a href="{GITHUB}">GitHub</a> &middot; <a href="files/Yasin_Hasanpoor_CV.pdf">CV (PDF)</a></span></div></footer>
 <script src="main.js?v={ASSET_V}" defer></script>
 <script src="drone3d.js?v={ASSET_V}" defer></script>
 </body>
@@ -565,3 +591,12 @@ contact = hero("blue", "Contact", ADDRESS, '<figure class="portrait red-fade"><i
 </div></section>
 '''
 page("contact.html", "Contact", "contact", contact)
+
+
+# ------------------------------------------------------------------ sitemap / robots
+with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            + "".join("  <url><loc>%s</loc></url>\n" % u for u in PAGES) + "</urlset>\n")
+with open(os.path.join(OUT, "robots.txt"), "w") as f:
+    f.write("User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % SITE)
+print("wrote sitemap.xml, robots.txt")
