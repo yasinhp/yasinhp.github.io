@@ -23,7 +23,52 @@
   var C = 110;                           // model plane is 220 x 220 px, centre (110,110)
   var MOT = [[-78, -78], [78, -78], [-78, 78], [78, 78]];
 
+  // VOXL 1 style (SAS Lab page): long narrow green board stack, four separate black arms with white motor sleeves,
+  // silver motors, dark three-blade props, round GPS dome with a blue LED at the front. Front is -y.
+  var V1M = [[-74, -60], [74, -60], [-74, 62], [74, 62]];
+  function buildV1(host) {
+    var scene = el("d3-scene", "", host);
+    var model = el("d3-model v1", "", scene);
+    el("d3-shadow", "", model);
+    var ROOT = [[-18, -40], [18, -40], [-18, 44], [18, 44]];      // where each arm leaves the body
+    for (var z = 0; z <= 22; z += 1.5) {
+      var f = 0.45 + 0.55 * (z / 22);
+      var L = el("d3-layer", "transform: translateZ(" + z + "px)", model);
+      if (z >= 4 && z <= 10) V1M.forEach(function (m, i) {                     // arms
+        var x0 = C + ROOT[i][0], y0 = C + ROOT[i][1], x1 = C + m[0], y1 = C + m[1];
+        var len = Math.hypot(x1 - x0, y1 - y0), ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI;
+        el("v1-arm", "left:" + x0 + "px;top:" + y0 + "px;width:" + len + "px;background:" + shade("#202020", f) + ";transform:rotate(" + ang + "deg)", L);
+        el("v1-sleeve", "left:" + (x0 + (x1 - x0) * 0.7) + "px;top:" + (y0 + (y1 - y0) * 0.7) + "px;background:" + shade("#e4e6e8", f) + ";transform:translate(-50%,-50%) rotate(" + ang + "deg)", L);
+      });
+      if (z <= 15) el("v1-body", "background:" + shade("#1a1a1a", f), L);           // frame / battery stack
+      if (z <= 18) V1M.forEach(function (m) {                                     // motors: dark base, silver bell
+        el("d3-motor", "left:" + (C + m[0]) + "px;top:" + (C + m[1]) + "px;width:24px;height:24px;margin:-12px 0 0 -12px;background:" +
+           shade(z > 11 ? "#bfc4c9" : "#2a2a2a", f), L);
+      });
+      if (z >= 17) el("v1-dome", "background:" + shade("#1c1c1c", 0.7 + 0.3 * (z - 17) / 5) + ";transform:scale(" + (1 - Math.pow((z - 17) / 6, 2) * 0.5) + ")", L);
+    }
+    var top = el("d3-layer", "transform: translateZ(15.8px)", model);
+    el("v1-pcb", "", top, '<b class="hole h1"></b><b class="hole h2"></b><b class="hole h3"></b><b class="hole h4"></b>' +
+       '<b class="ic i1"></b><b class="ic i2"></b><b class="ic i3"></b><b class="cam"></b><b class="hdr"></b><span class="led g"></span><b class="tail"></b>');
+    var cable = el("d3-layer", "transform: translateZ(12px)", model);
+    el("v1-cable", "", cable);
+    var dt = el("d3-layer", "transform: translateZ(22.6px)", model);
+    el("v1-dometop", "", dt, '<span class="led b"></span>');
+    V1M.forEach(function (m) {
+      el("v1-cap", "left:" + (C + m[0]) + "px;top:" + (C + m[1]) + "px", el("d3-layer", "transform: translateZ(19.5px)", model));
+    });
+    var pl = el("d3-layer", "transform: translateZ(22px)", model);
+    V1M.forEach(function (m, i) {
+      var p = el("d3-prop" + (i === 1 || i === 2 ? " ccw" : ""), "left:" + (C + m[0]) + "px;top:" + (C + m[1]) + "px", pl);
+      el("disc", "", p);
+      for (var a = 0; a < 3; a++) el("blade", "transform: translate(-50%,-100%) rotate(" + (a * 120) + "deg)", p);
+      el("hub", "", p);
+    });
+    return model;
+  }
+
   function build(host) {
+    if (host.getAttribute("data-model") === "voxl1") return buildV1(host);
     var scene = el("d3-scene", "", host);
     var model = el("d3-model", "", scene);
     el("d3-shadow", "", model);

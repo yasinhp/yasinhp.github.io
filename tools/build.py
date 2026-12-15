@@ -10,7 +10,7 @@ SITE = "https://yasinhp.github.io/"
 GITHUB = "https://github.com/yasinhp"
 PAGES = []
 EMAIL = "yhasanpo@stevens.edu"
-ASSET_V = "16"  # bump after changing style.css / main.js / drone3d.js
+ASSET_V = "23"  # bump after changing style.css / main.js / drone3d.js
 ADDRESS = "Safe Autonomous Systems Lab, Department of Mechanical Engineering<br>Stevens Institute of Technology, Hoboken, NJ 07030, US"
 
 ACADEMIC = [("sas-lab.html", "SAS Lab: aerial &amp; ground robots"), ("asr-lab.html", "ASR Lab: wearable AI"), ("teaching.html", "Teaching")]
@@ -87,6 +87,7 @@ def page(fname, title, active, body, sub=None, desc=None):
   <span><a href="mailto:{EMAIL}">Email</a> &middot; <a href="{SCHOLAR}">Google Scholar</a> &middot; <a href="{LINKEDIN}">LinkedIn</a> &middot; <a href="{GITHUB}">GitHub</a> &middot; <a href="files/Yasin_Hasanpoor_CV.pdf">CV (PDF)</a></span></div></footer>
 <script src="main.js?v={ASSET_V}" defer></script>
 <script src="drone3d.js?v={ASSET_V}" defer></script>
+<script src="fleet3d.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 '''
@@ -130,8 +131,14 @@ about = f'''
   </div>
   <div class="fleet" aria-hidden="true">
     <div class="fl-voxl" id="voxl-slot"></div>
-    <div class="fl-micro">{microquad()}</div>
     <div class="fl-jackal">{jackal()}</div>
+    <div class="fl-human"><svg viewBox="0 0 140 160">
+      <defs><radialGradient id="shieldg" cx="50%" cy="100%" r="100%"><stop offset="0" stop-color="#8fe8ff" stop-opacity="0.05"/><stop offset="0.75" stop-color="#8fe8ff" stop-opacity="0.22"/><stop offset="1" stop-color="#d4f6ff" stop-opacity="0.7"/></radialGradient></defs>
+      <ellipse class="zone" cx="70" cy="150" rx="66" ry="9"/>
+      <g class="person"><circle cx="70" cy="58" r="11"/><path d="M56,76 q14,-8 28,0 l4,36 h-8 l-2,34 h-8 l-2,-30 l-2,30 h-8 l-2,-34 h-8z"/></g>
+      <path class="dome" d="M4,150 C4,40 136,40 136,150 A66,9 0 0 1 4,150z"/>
+      <text class="tag" x="70" y="22" text-anchor="middle">safety shield</text>
+    </svg></div>
   </div>
 </div></header>
 
@@ -355,7 +362,7 @@ sas = hero("blue", "Safe Autonomous Systems (SAS) Lab",
 
     <div class="flightlane" aria-hidden="true">
       <div class="stage">
-        <div class="drone3d" data-mode="lane"></div>
+        <div class="drone3d" data-mode="lane" data-model="voxl1"></div>
         <div class="pad"><span>H</span></div>
       </div>
     </div>
