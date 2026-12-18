@@ -10,7 +10,7 @@ SITE = "https://yasinhp.github.io/"
 GITHUB = "https://github.com/yasinhp"
 PAGES = []
 EMAIL = "yhasanpo@stevens.edu"
-ASSET_V = "23"  # bump after changing style.css / main.js / drone3d.js
+ASSET_V = "24"  # bump after changing style.css / main.js / drone3d.js
 ADDRESS = "Safe Autonomous Systems Lab, Department of Mechanical Engineering<br>Stevens Institute of Technology, Hoboken, NJ 07030, US"
 
 ACADEMIC = [("sas-lab.html", "SAS Lab: aerial &amp; ground robots"), ("asr-lab.html", "ASR Lab: wearable AI"), ("teaching.html", "Teaching")]
@@ -30,6 +30,7 @@ def nav(active):
             '<a class="brand" href="index.html">Yasin Hasanpoor</a><div class="tabs">'
             + item("index.html", "About", "about")
             + item("education.html", "Education", "education")
+            + item("publications.html", "Publications", "publications")
             + group("Academic Background", "academic", ACADEMIC)
             + group("Industry Background", "industry", INDUSTRY)
             + item("contact.html", "Contact", "contact")
@@ -112,7 +113,7 @@ def hero(color, title, kicker, art="", extra=""):
 
 
 ME = '<span class="me">Y. Hasanpoor</span>'
-PUB_NOTE = f'<p class="note-s">A selection; the full, up-to-date list is on <a href="{SCHOLAR}">Google Scholar</a>.</p>'
+PUB_NOTE = f'<p class="note-s">A selection; see all papers with abstracts on the <a href="publications.html">Publications</a> page, or on <a href="{SCHOLAR}">Google Scholar</a>.</p>'
 
 # ------------------------------------------------------------------ About
 about = f'''
@@ -585,6 +586,113 @@ bio = hero("teal", "3D bio-printer controller",
 </div></section>
 '''
 page("bioprinter.html", "3D bio-printer controller", "industry", bio, (INDUSTRY, "bioprinter.html"))
+
+# ------------------------------------------------------------------ Publications
+# Newest first. Figures: own figures from the two 2027 papers; the stress-detection papers use method
+# illustrations drawn by tools/pubfigs.py from synthetic signals (not results from the papers).
+ME = "Y. Hasanpoor"
+PUBS = [
+    (2027, dict(title="Goal-Directed Monocular Navigation for a Micro-Aerial Vehicle in Unknown Indoor Clutter",
+                authors="Y. Hasanpoor, H. Jafarnejadsani", venue="IEEE SoutheastCon 2027", status="Accepted",
+                img="pub_secon.webp", fig="paper",
+                abstract="A small quadrotor flies to a goal through unknown indoor clutter with only one forward camera. "
+                         "Each image becomes metric depth (Depth Anything V2) and five range readings; a learned policy "
+                         "proposes a velocity, and a short memory, a motion-primitive scorer and a control-barrier filter "
+                         "keep it off obstacles. In simulation it reaches the goal in 72.0% of cluttered flights, versus "
+                         "28.3% for a policy trained on raw images.")),
+    (2027, dict(title="Uncertainty-Aware Vision-Based Navigation of Aerial Robots with a Single Camera",
+                authors="Y. Hasanpoor, H. Jafarnejadsani", venue="IEEE ARSO 2027", status="Under review",
+                img="pub_arso.webp", fig="paper",
+                abstract="With one forward camera, a robot faces three uncertainties: depth that over-reads range, a narrow "
+                         "view, and maps that erase obstacles the camera never saw again. A motion-primitive planner, a "
+                         "world-frame camera map and a composite control-barrier filter handle each one. On 900 unseen "
+                         "rooms the system comes within 1 m of the goal in 91.4% of flights, against 27.6% for MonoNav.")),
+    (2025, dict(title="Multimodal signal fusion for stress detection using deep neural networks: a novel approach for "
+                      "converting 1D signals to unified 2D images",
+                authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
+                venue="Signal, Image and Video Processing (Springer Nature), vol. 19, no. 13, art. 1129",
+                doi="10.1007/s11760-025-04734-z", pub="Springer", img="pub_fusion.webp",
+                abstract="PPG, skin-response (GSR) and acceleration signals are fused into 2D image matrices so a CNN can "
+                         "learn timing and cross-signal patterns together. Re-ordering the fused signals into several "
+                         "formats and training in stages raises test accuracy from 92.57% to 95.86%.")),
+    (2024, dict(title="Real-Time Stress Detection via Photoplethysmogram Signals: Implementation of a Combined Continuous "
+                      "Wavelet Transform and Convolutional Neural Network on Resource-Constrained Microcontrollers",
+                authors="Y. Hasanpoor, A. Rostami, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
+                venue="32nd International Conference on Electrical Engineering (ICEE)",
+                doi="10.1109/ICEE63041.2024.10668302", pub="IEEE Xplore", img="pub_mcu.webp",
+                abstract="A CNN on wavelet images of wrist PPG detects stress with 93.7% accuracy on WESAD. Pruning and "
+                         "quantization shrink it to 1.6 MB so it runs on a microcontroller with 2 MB flash and 512 KB RAM.")),
+    (2023, dict(title="Continuous Wavelet Transformation and VGG16 Deep Neural Network for Stress Classification in PPG Signals",
+                authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
+                venue="9th International Conference on Control, Instrumentation and Automation (ICCIA)",
+                doi="10.1109/ICCIA61416.2023.10506323", pub="IEEE Xplore", img="pub_vgg.webp",
+                abstract="PPG signals are cleaned with a Kalman filter, turned into continuous-wavelet images and "
+                         "classified with VGG16, reaching up to 98% training accuracy across stress scenarios.")),
+    (2023, dict(title="Wavelet-Based Analysis of Photoplethysmogram for Stress Detection Using Convolutional Neural Networks",
+                authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
+                venue="11th RSI International Conference on Robotics and Mechatronics (ICRoM)",
+                doi="10.1109/ICRoM60803.2023.10412512", pub="IEEE Xplore", img="pub_wavelet.webp",
+                abstract="Stress and meditation states are recognised from PPG using wavelet transforms, Kalman filtering "
+                         "and a CNN, with about 95.6% test accuracy on the WESAD dataset.")),
+    (2022, dict(title="Stress Detection Using PPG Signal and Combined Deep CNN-MLP Network",
+                authors="Y. Hasanpoor, K. Motaman, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
+                venue="29th Iranian Conference on Biomedical Engineering (ICBME)",
+                doi="10.1109/ICBME57741.2022.10052957", pub="IEEE Xplore", img="pub_cnnmlp.webp",
+                abstract="A combined CNN and MLP network detects stress from PPG on the UBFC-Phys dataset, with about "
+                         "82% accuracy.")),
+    (2022, dict(title="Stress Assessment with Convolutional Neural Network Using PPG Signals",
+                authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
+                venue="10th RSI International Conference on Robotics and Mechatronics (ICRoM)",
+                doi="10.1109/ICRoM57054.2022.10025071", pub="IEEE Xplore", img="pub_rawppg.webp",
+                abstract="An adaptive CNN with an MLP head separates normal from stressful events directly from raw PPG "
+                         "signals of the WESAD dataset, with 96.7% accuracy.")),
+    (2022, dict(title="Respiratory Events Estimation From PPG Signals Using a Simple Peak Detection Algorithm",
+                authors="M. Suleman, K. Motaman, Y. Hasanpoor, M. Ghamari, K. Alipour, M. Zadeh",
+                venue="29th Iranian Conference on Biomedical Engineering (ICBME)",
+                doi="10.1109/ICBME57741.2022.10052943", pub="IEEE Xplore", img="pub_resp.webp",
+                abstract="A simple peak-detection method finds when each breath happens from a PPG signal, not only the "
+                         "breathing rate.")),
+]
+
+
+def pubcard(p):
+    au = p["authors"].replace(ME, "<strong>" + ME + "</strong>")
+    link = "https://doi.org/" + p["doi"] if p.get("doi") else None
+    badge = f'<span class="pbadge {"acc" if p.get("status") == "Accepted" else "rev"}">{p["status"]}</span>' if p.get("status") else ""
+    cap = "Figure from the paper" if p.get("fig") == "paper" else "Illustration of the method"
+    img = f'<img src="img/pubs/{p["img"]}" alt="" loading="lazy">'
+    fig = (f'<a class="pfig" href="{link}" target="_blank" rel="noopener">{img}</a>' if link
+           else f'<span class="pfig">{img}</span>') + f'<span class="pcap">{cap}</span>'
+    title = (f'<a href="{link}" target="_blank" rel="noopener">{p["title"]}</a>' if link else p["title"])
+    more = (f'<a class="btn-doi" href="{link}" target="_blank" rel="noopener">Read on {p["pub"]} &#8599;</a>'
+            f'<span class="doi">DOI: {p["doi"]}</span>') if link else '<span class="doi">DOI will be added when published</span>'
+    return (f'<article class="pcard reveal"><div class="pfigwrap">{fig}</div><div class="pbody">'
+            f'<h3>{title}</h3><p class="pau">{au}</p><p class="pven"><em>{p["venue"]}</em> {badge}</p>'
+            f'<p class="pabs">{p["abstract"]}</p><div class="pmore">{more}</div></div></article>')
+
+
+years = sorted({y for y, _ in PUBS}, reverse=True)
+pub_body = "".join(
+    f'<section class="pyear"><h2 class="ylabel">{y}{" &middot; forthcoming" if y == 2027 else ""}</h2>'
+    + "".join(pubcard(p) for yy, p in PUBS if yy == y) + '</section>' for y in years)
+publications = f'''
+<header class="band blue"><div class="wrap">
+  <h1>Publications</h1>
+  <p class="lead">From wearable stress detection to camera-only navigation of aerial robots. Newest first; click a paper to
+    open it at the publisher.</p>
+  <div class="ynav">{"".join(f'<a href="#y{y}">{y}</a>' for y in years)}</div>
+</div></header>
+<section class="band light"><div class="wrap pubwrap">
+{pub_body.replace('<section class="pyear"><h2 class="ylabel">', '<section class="pyear"><h2 class="ylabel">')}
+<p class="note-s">Also on <a href="{SCHOLAR}">Google Scholar</a>.</p>
+</div></section>
+'''
+for y in years:
+    publications = publications.replace(f'<section class="pyear"><h2 class="ylabel">{y}', f'<section class="pyear" id="y{y}"><h2 class="ylabel">{y}', 1)
+page("publications.html", "Publications", "publications", publications,
+     desc="Publications of Yasin Hasanpoor: safe vision-based navigation of aerial robots and deep-learning stress detection from wearable signals.")
+
+
 
 # ------------------------------------------------------------------ Contact
 contact = hero("blue", "Contact", ADDRESS, '<figure class="portrait red-fade"><img src="img/yasin-red.webp" alt="Yasin Hasanpoor" width="455" height="563"></figure>') + f'''
