@@ -125,6 +125,7 @@ about = f'''
     <div class="links">
       <a class="btn solid" href="#about">About</a>
       <a class="btn" href="education.html">Education</a>
+      <a class="btn" href="publications.html">Publications</a>
       <a class="btn" href="sas-lab.html">Academic Background</a>
       <a class="btn" href="innodiba.html">Industry Background</a>
       <a class="btn" href="contact.html">Contact</a>
