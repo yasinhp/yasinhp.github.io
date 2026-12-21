@@ -596,3 +596,62 @@ h2.guided { text-shadow: none; }
 .btn-doi:hover { background: #0a3f8f; }
 .doi { font-size: 12.5px; color: #7a8796; }
 @media (max-width: 760px) { .pcard { grid-template-columns: 1fr; gap: 14px; } }
+
+/* ===== Round 18: Current projects (About). The section is pinned while it is scrolled through; the two projects
+   cross-fade, text on the left, picture on the right. ===== */
+.projects { padding: 0; }
+.proj-track { position: relative; height: 270vh; }
+.proj-stage { position: sticky; top: var(--navh); height: calc(100vh - var(--navh)); display: flex; align-items: center; overflow: hidden; }
+.projgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; width: 100%; }
+.proj-text h2 { margin-bottom: 18px; }
+.proj-slides, .proj-media { display: grid; }
+.proj-slide, .proj-vis { grid-area: 1 / 1; transition: opacity .7s ease, transform .7s ease; }
+.proj-slide { opacity: 0; transform: translateY(34px); pointer-events: none; }
+.proj-slide.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.proj-slide.was { transform: translateY(-34px); }
+.proj-slide .pk { display: inline-block; font-size: 0.82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #c0392b; margin-bottom: 8px; }
+.proj-slide h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.45rem, 2.3vw, 2.05rem); line-height: 1.2; color: #14306b; margin: 0 0 14px; }
+.proj-slide p { color: #33415c; line-height: 1.65; }
+.pstats { list-style: none; padding: 0; margin: 18px 0; display: flex; gap: 14px; flex-wrap: wrap; }
+.pstats li { flex: 1 1 170px; background: #f1f5fc; border: 1px solid #dfe7f5; border-radius: 14px; padding: 12px 14px; }
+.pstats li:last-child { background: #fafafa; border-color: #ececec; }
+.pstats b { display: block; font-size: 1.7rem; color: #1a4fd6; line-height: 1.1; }
+.pstats li:last-child b { color: #8a94a6; }
+.pstats span { font-size: 0.86rem; color: #55627a; }
+.pmeta { font-size: 0.92rem; }
+.pmeta .pbadge { margin-right: 6px; }
+.proj-dots { display: flex; gap: 10px; margin-top: 20px; }
+.proj-dots button { display: flex; align-items: center; gap: 8px; border: 1px solid #d5ddeb; background: #fff; color: #55627a; border-radius: 999px; padding: 7px 14px; font: inherit; font-size: 0.88rem; cursor: pointer; transition: all .3s; }
+.proj-dots button i { width: 22px; height: 3px; border-radius: 3px; background: #d5ddeb; transition: all .3s; }
+.proj-dots button.is-on { color: #14306b; border-color: #9db4e6; }
+.proj-dots button.is-on i { width: 34px; background: #c0392b; }
+.proj-vis { margin: 0; position: relative; opacity: 0; transform: scale(.96) translateY(24px); }
+.proj-vis.is-on { opacity: 1; transform: none; }
+.proj-vis > img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 26px 60px -24px rgba(16, 38, 84, .45); }
+.proj-vis[data-i="1"] > img { background: #fff; border: 1px solid #e6ebf3; }
+.proj-vis figcaption { font-size: 0.82rem; color: #6b778c; margin-top: 12px; }
+.proj-vis .pv-room { filter: saturate(1.05) brightness(1.02); }
+.proj-vis .pv-cam { position: absolute; right: -18px; bottom: 58px; width: 36%; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 14px 30px -10px rgba(0,0,0,.5); }
+.proj-vis .drone3d[data-mode="show"] { --s: 0.82; position: absolute; left: 16%; top: 30%; z-index: 2; filter: drop-shadow(0 22px 16px rgba(0,0,0,.35)); }
+.pv-shield { position: absolute; left: 11%; top: 24%; width: 36%; aspect-ratio: 1.25; border-radius: 50%; z-index: 1;
+  background: radial-gradient(closest-side, rgba(143,232,255,.05), rgba(143,232,255,.22) 78%, rgba(212,246,255,.75));
+  box-shadow: 0 0 26px rgba(143,232,255,.45); animation: pvpulse 3.2s ease-in-out infinite; }
+@keyframes pvpulse { 50% { transform: scale(1.05); opacity: .75; } }
+@media (max-width: 900px) {                       /* phones: no pinning; each picture, then its text, fading in */
+  .proj-track { height: auto; }
+  .proj-stage { position: static; height: auto; display: block; overflow: visible; padding: 44px 0; }
+  .projgrid { display: flex; flex-direction: column; gap: 14px; }
+  .proj-text, .proj-slides, .proj-media { display: contents; }
+  .proj-text h2 { order: 0; margin: 0; }
+  .proj-vis[data-i="0"] { order: 1; } .proj-slide[data-i="0"] { order: 2; margin-bottom: 30px; }
+  .proj-vis[data-i="1"] { order: 3; } .proj-slide[data-i="1"] { order: 4; }
+  .proj-dots { display: none; }
+  .proj-slide.was { transform: none; opacity: 1; }
+  .proj-vis figcaption { font-size: 0.78rem; }
+  .proj-vis .pv-cam { right: 6px; bottom: 40px; width: 32%; }
+  .proj-vis .drone3d[data-mode="show"] { --s: 0.55; }
+  .proj-slide h3 { font-size: 1.3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .proj-slide, .proj-vis { transition: none; } }
+/* Research interests now sit on the Academic Background page */
+.interests { padding-top: 40px; padding-bottom: 40px; }

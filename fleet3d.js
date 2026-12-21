@@ -213,12 +213,12 @@
   } else requestAnimationFrame(frame);
   // ---- Tour guide: a small quadrotor waits just below the tabs (About, Education, ...). As the page is scrolled it
   // flies to key parts of the page and marks them with a red laser cone: About (also once on load), Safety & control
-  // in Skills, Research interests, and the Aerial & ground robots tile in Explore. It always hovers outside the
+  // in Skills, Current projects, and the Aerial & ground robots tile in Explore. It always hovers outside the
   // words and outside the card it marks.
   var T = {
     about: document.querySelector("#about h2"),
     skill: [].filter.call(document.querySelectorAll(".skill h3"), function (h) { return /Safety/.test(h.textContent); })[0],
-    inter: document.querySelector(".interests h2"),
+    inter: document.querySelector("#projects h2"),
     tile: document.querySelector('.tile[href="sas-lab.html"] strong')
   };
   if (T.about && !reduce) {

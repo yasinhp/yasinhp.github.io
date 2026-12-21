@@ -159,6 +159,12 @@
   var t0 = performance.now();
   function frame(now) {
     drones.forEach(function (d) {
+      if (d.mode === "show") {                                      // Current projects picture: hover and turn in place
+        var tt = (now - t0) / 1000;
+        d.host.style.transform = "translateY(" + (reduce ? 0 : Math.sin(tt * 1.6) * 6) + "px)";
+        d.model.style.transform = "rotateX(58deg) rotateY(" + (reduce ? 0 : 6 * Math.sin(tt * 0.9)) + "deg) rotateZ(" + (reduce ? -30 : -30 + tt * 18) + "deg)";
+        return;
+      }
       var t = target(d);
       if (d.y === null || reduce) { d.x = t.x; d.y = t.y; d.s = t.s; }
       var k = 0.045;                                                // slow, smooth glide
@@ -168,6 +174,12 @@
       var hover = reduce ? 0 : Math.sin((now - t0) / 700) * 4 * (1 - Math.pow(t.p, 6));
       var yaw = -25 + t.p * 70;                                     // slowly turns while descending
       var land = d.mode === "lane" ? 1 - 0.1 * Math.max(0, (t.p - 0.85) / 0.15) : 1;
+      if (d.mode === "page") {
+        var pt = document.querySelector(".proj-track"), hide = 0;
+        if (pt) { var pr2 = pt.getBoundingClientRect(), vh2 = window.innerHeight; hide = pr2.top < vh2 * 0.35 && pr2.bottom > vh2 * 0.65 ? 1 : 0; }
+        d.fade = (d.fade || 0) + (hide - (d.fade || 0)) * 0.08;
+        d.host.style.opacity = (1 - d.fade).toFixed(3);
+      }
       if (d.mode === "page") d.host.style.transform = "translate(" + d.x + "px," + (d.y + hover) + "px) scale(" + d.s + ")";
       else d.host.style.transform = "translateY(" + (d.y + hover) + "px)";
       d.model.style.transform = "rotateX(" + (58 - d.tilt) + "deg) rotateZ(" + yaw + "deg) scale(" + land + ")";

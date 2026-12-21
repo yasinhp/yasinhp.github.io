@@ -10,7 +10,7 @@ SITE = "https://yasinhp.github.io/"
 GITHUB = "https://github.com/yasinhp"
 PAGES = []
 EMAIL = "yhasanpo@stevens.edu"
-ASSET_V = "24"  # bump after changing style.css / main.js / drone3d.js
+ASSET_V = "26"  # bump after changing style.css / main.js / drone3d.js
 ADDRESS = "Safe Autonomous Systems Lab, Department of Mechanical Engineering<br>Stevens Institute of Technology, Hoboken, NJ 07030, US"
 
 ACADEMIC = [("sas-lab.html", "SAS Lab: aerial &amp; ground robots"), ("asr-lab.html", "ASR Lab: wearable AI"), ("teaching.html", "Teaching")]
@@ -173,14 +173,49 @@ about = f'''
   </div>
 </div></section>
 
-<section class="band white interests"><div class="wrap interestgrid reveal">
-  <figure class="portrait vest"><img src="img/yasin-vest.webp" alt="Yasin Hasanpoor" width="228" height="420" loading="lazy"></figure>
-  <div>
-  <h2>Research interests</h2>
-  {chips(["Safe Reinforcement Learning", "Safe Autonomous Systems", "Aerial and Mobile Robotics", "Robot Perception",
-          "Sim-to-Real Transfer", "Control Barrier Functions and MPC", "Embedded AI", "Industrial Automation and Mechatronics"])}
+<section class="band white projects" id="projects"><div class="proj-track"><div class="proj-stage">
+ <div class="wrap projgrid">
+  <div class="proj-text">
+    <h2>Current projects</h2>
+    <div class="proj-slides">
+      <article class="proj-slide is-on" data-i="0">
+        <span class="pk">01 &middot; Safety</span>
+        <h3>Safe vision-based navigation for autonomous vehicles</h3>
+        <p>How can a robot that sees the world through a single camera reach its goal without hitting anything? A learned
+          policy chooses the motion, and a safety layer &mdash; a short obstacle memory, a motion-primitive planner and a
+          control-barrier filter &mdash; checks every command before it reaches the motors. A small quadrotor flies
+          to a goal through unknown, cluttered rooms; in simulation it reaches the goal in 72.0% of cluttered flights,
+          against 28.3% for a policy trained on raw images.</p>
+        <p class="pmeta"><span class="pbadge acc">Accepted</span> IEEE SoutheastCon 2027 &middot; <a href="publications.html#y2027">Paper</a> &middot; <a href="sas-lab.html">Full pipeline</a></p>
+      </article>
+      <article class="proj-slide" data-i="1">
+        <span class="pk">02 &middot; Uncertainty</span>
+        <h3>Uncertainty in vision-based navigation</h3>
+        <p>A single camera gives an imperfect picture of the world: depth that over-reads range, a narrow field of view,
+          and maps that forget obstacles once they leave the view. This project measures each source of uncertainty and
+          handles it explicitly, with a motion-primitive planner, a world-frame camera map that keeps unseen obstacles,
+          and a composite control-barrier filter. On 900 unseen rooms, 91.4% of flights end within 1 m of the goal,
+          against 27.6% for MonoNav.</p>
+        <p class="pmeta"><span class="pbadge rev">Under review</span> IEEE ARSO 2027 &middot; <a href="publications.html#y2027">Paper</a></p>
+      </article>
+    </div>
+    <div class="proj-dots" role="tablist"><button type="button" data-i="0" class="is-on"><i></i>Safety</button><button type="button" data-i="1"><i></i>Uncertainty</button></div>
   </div>
-</div></section>
+  <div class="proj-media">
+    <figure class="proj-vis is-on" data-i="0">
+      <img class="pv-room" src="img/proj_room.webp" alt="Rendered test room modelled on the lab flight area: carpet floor, safety-net walls and varied obstacles" loading="lazy" width="1200" height="900">
+      <div class="pv-shield" aria-hidden="true"></div>
+      <div class="drone3d" data-mode="show" aria-hidden="true"></div>
+      <img class="pv-cam" src="img/proj_cam.webp" alt="The drone's onboard camera view" loading="lazy" width="800" height="600">
+      <figcaption>Test room modelled on the lab flight area &middot; inset: the drone's onboard camera</figcaption>
+    </figure>
+    <figure class="proj-vis" data-i="1">
+      <img src="img/proj_uncert.webp" alt="Camera image, corrected depth, depth error and camera map from the paper" loading="lazy" width="1210" height="968">
+      <figcaption>From the paper: camera image, corrected depth, depth error, and the camera map that keeps unseen obstacles</figcaption>
+    </figure>
+  </div>
+ </div>
+</div></div></section>
 
 <section class="band light"><div class="wrap reveal">
   <h2>Explore</h2>
@@ -398,6 +433,12 @@ sas = hero("blue", "Safe Autonomous Systems (SAS) Lab",
     <p class="note">Illustration: the Jackal keeps outside the dashed keep-out circles around each cone.</p>
   </div>
 </section>
+
+<section class="band white interests" id="interests"><div class="wrap reveal">
+  <h2>Research interests</h2>
+  {chips(["Safe Reinforcement Learning", "Safe Autonomous Systems", "Aerial and Mobile Robotics", "Robot Perception",
+          "Sim-to-Real Transfer", "Control Barrier Functions and MPC", "Embedded AI", "Industrial Automation and Mechatronics"])}
+</div></section>
 
 <section class="band light"><div class="wrap reveal">
   <h2>Selected publications</h2>

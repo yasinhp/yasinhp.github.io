@@ -150,3 +150,44 @@
   });
   go(0); auto();
 })();
+
+/* Current projects (About): the section is pinned; scrolling through it switches the project shown. */
+(function () {
+  "use strict";
+  var track = document.querySelector(".proj-track");
+  if (!track) return;
+  var slides = track.querySelectorAll(".proj-slide"), vis = track.querySelectorAll(".proj-vis"),
+      dots = track.querySelectorAll(".proj-dots button"), stage = track.querySelector(".proj-stage"), n = slides.length, cur = 0;
+  function show(i) {
+    if (i === cur) return;
+    [slides, vis, dots].forEach(function (L) {
+      L.forEach(function (e, k) { e.classList.toggle("is-on", k === i); e.classList.toggle("was", k < i); });
+    });
+    cur = i;
+  }
+  function progress() {
+    var r = track.getBoundingClientRect(), span = Math.max(1, r.height - stage.offsetHeight);
+    return Math.max(0, Math.min(1, -(r.top - stage.offsetTop) / span));
+  }
+  var phone = window.matchMedia("(max-width: 900px)");
+  function onScroll() {
+    if (phone.matches) {                       // stacked layout: each picture and text fades in as it comes into view
+      var vh = window.innerHeight;
+      [slides, vis].forEach(function (L) {
+        L.forEach(function (e) { if (e.getBoundingClientRect().top < vh * 0.88) e.classList.add("is-on"); });
+      });
+      cur = -1;                                // re-sync if the window is widened again
+      return;
+    }
+    show(Math.min(n - 1, Math.floor(progress() * n * 0.999)));
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+  dots.forEach(function (b, i) {
+    b.addEventListener("click", function () {
+      var r = track.getBoundingClientRect(), span = r.height - stage.offsetHeight, top = r.top + window.scrollY - stage.offsetTop;
+      window.scrollTo({ top: top + span * (i + 0.5) / n, behavior: "smooth" });
+    });
+  });
+})();
