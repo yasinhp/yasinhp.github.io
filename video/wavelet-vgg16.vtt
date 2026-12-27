@@ -1,0 +1,67 @@
+WEBVTT
+
+00:01.300 --> 00:04.020 line:86%
+What if a pulse signal could be read like a picture?
+
+00:04.340 --> 00:07.871 line:86%
+Deep image networks are very good at finding patterns.
+
+00:07.871 --> 00:11.140 line:86%
+But a pulse signal is a noisy line, not a picture.
+
+00:11.460 --> 00:13.846 line:86%
+So we first clean it with a Kalman filter.
+
+00:13.846 --> 00:17.539 line:86%
+The filter predicts each value, compares it with the measurement,
+
+00:17.539 --> 00:19.130 line:86%
+and corrects the prediction.
+
+00:19.450 --> 00:19.777 line:86%
+Then,
+
+00:19.777 --> 00:24.683 line:86%
+a continuous wavelet transform turns every ten-second window into an image,
+
+00:24.683 --> 00:27.300 line:86%
+which shows time and frequency together.
+
+00:27.620 --> 00:31.452 line:86%
+VGG16, a proven network with sixteen weight layers,
+
+00:31.452 --> 00:35.660 line:86%
+learns to separate stress images from non-stress images.
+
+00:35.980 --> 00:37.593 line:86%
+We tested this on WESAD,
+
+00:37.593 --> 00:42.565 line:86%
+a public dataset with wrist signals from fifteen people, recorded in calm,
+
+00:42.565 --> 00:44.850 line:86%
+stressful, and meditative periods.
+
+00:45.170 --> 00:48.245 line:86%
+Training accuracy reaches ninety-eight percent,
+
+00:48.245 --> 00:50.208 line:86%
+with an average of ninety-six.
+
+00:50.208 --> 00:54.004 line:86%
+On validation data, accuracy is about ninety-five percent,
+
+00:54.004 --> 00:56.490 line:86%
+with small variations during training.
+
+00:56.810 --> 01:04.147 line:86%
+The contribution is a complete path from a noisy pulse signal to a picture that a proven image network can classify,
+
+01:04.147 --> 01:07.310 line:86%
+with use in stress alarms and wearable monitoring.
+
+01:07.630 --> 01:11.837 line:86%
+For the full method and details, please refer to our paper,
+
+01:11.837 --> 01:13.620 line:86%
+available on IEEE Xplore.

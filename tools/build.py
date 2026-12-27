@@ -10,7 +10,7 @@ SITE = "https://yasinhp.github.io/"
 GITHUB = "https://github.com/yasinhp"
 PAGES = []
 EMAIL = "yhasanpo@stevens.edu"
-ASSET_V = "26"  # bump after changing style.css / main.js / drone3d.js
+ASSET_V = "28"  # bump after changing style.css / main.js / drone3d.js
 ADDRESS = "Safe Autonomous Systems Lab, Department of Mechanical Engineering<br>Stevens Institute of Technology, Hoboken, NJ 07030, US"
 
 ACADEMIC = [("sas-lab.html", "SAS Lab: aerial &amp; ground robots"), ("asr-lab.html", "ASR Lab: wearable AI"), ("teaching.html", "Teaching")]
@@ -189,17 +189,15 @@ about = f'''
         <p class="pmeta"><span class="pbadge acc">Accepted</span> IEEE SoutheastCon 2027 &middot; <a href="publications.html#y2027">Paper</a> &middot; <a href="sas-lab.html">Full pipeline</a></p>
       </article>
       <article class="proj-slide" data-i="1">
-        <span class="pk">02 &middot; Uncertainty</span>
-        <h3>Uncertainty in vision-based navigation</h3>
-        <p>A single camera gives an imperfect picture of the world: depth that over-reads range, a narrow field of view,
-          and maps that forget obstacles once they leave the view. This project measures each source of uncertainty and
-          handles it explicitly, with a motion-primitive planner, a world-frame camera map that keeps unseen obstacles,
-          and a composite control-barrier filter. On 900 unseen rooms, 91.4% of flights end within 1 m of the goal,
-          against 27.6% for MonoNav.</p>
-        <p class="pmeta"><span class="pbadge rev">Under review</span> IEEE ARSO 2027 &middot; <a href="publications.html#y2027">Paper</a></p>
+        <span class="pk">02 &middot; Perception</span>
+        <h3>Reliable perception from a single camera</h3>
+        <p>A small robot often carries only one camera, so it must estimate how far away things are from a single image.
+          This project studies how far a robot can trust that estimate, and how perception and safe motion should work
+          together when the view is limited.</p>
+        <p class="pmeta"><span class="pbadge rev">In progress</span> Details will be added after publication.</p>
       </article>
     </div>
-    <div class="proj-dots" role="tablist"><button type="button" data-i="0" class="is-on"><i></i>Safety</button><button type="button" data-i="1"><i></i>Uncertainty</button></div>
+    <div class="proj-dots" role="tablist"><button type="button" data-i="0" class="is-on"><i></i>Safety</button><button type="button" data-i="1"><i></i>Perception</button></div>
   </div>
   <div class="proj-media">
     <figure class="proj-vis is-on" data-i="0">
@@ -210,8 +208,8 @@ about = f'''
       <figcaption>Test room modelled on the lab flight area &middot; inset: the drone's onboard camera</figcaption>
     </figure>
     <figure class="proj-vis" data-i="1">
-      <img src="img/proj_uncert.webp" alt="Camera image, corrected depth, depth error and camera map from the paper" loading="lazy" width="1210" height="968">
-      <figcaption>From the paper: camera image, corrected depth, depth error, and the camera map that keeps unseen obstacles</figcaption>
+      <img src="img/proj_depth.webp" alt="Simulated onboard camera image next to the depth estimated from it" loading="lazy" width="1470" height="600">
+      <figcaption>Simulation: the onboard camera image, and the depth estimated from that single image</figcaption>
     </figure>
   </div>
  </div>
@@ -282,7 +280,7 @@ sas = hero("blue", "Safe Autonomous Systems (SAS) Lab",
         what I have built, and how I take it further.</p>
       <ol class="pipeline">
         <li><a href="#ph-perception">Perception</a></li><li><a href="#ph-mapping">Mapping &amp; SLAM</a></li>
-        <li><a href="#ph-uncertainty">Uncertainty</a></li><li><a href="#ph-decision">Decision</a></li>
+        <li><a href="#ph-error">Depth error</a></li><li><a href="#ph-decision">Decision</a></li>
         <li><a href="#ph-planning">Planning</a></li><li><a href="#ph-safety">Safety</a></li>
         <li><a href="#ph-deploy">Control &amp; deployment</a></li><li><a href="#ph-eval">Evaluation</a></li>
       </ol>
@@ -303,27 +301,24 @@ sas = hero("blue", "Safe Autonomous Systems (SAS) Lab",
       <article class="phase reveal" id="ph-mapping"><span class="pnum">2</span><div>
         <h3>Mapping, localization &amp; SLAM</h3><p class="pq">Where am I, and where were the obstacles I can no longer see?</p>
         <div class="pcols"><div><h4>What I have done</h4><ul>
-          <li>Built a world-frame camera map that keeps obstacles after they leave the image, so a wall beside the drone is
-            not forgotten.</li>
-          <li>Added a short obstacle memory that feeds the policy and the safety layers.</li>
+          <li>Added a short obstacle memory that feeds the policy and the safety layers, so an obstacle that has just left
+            the image is not forgotten.</li>
           <li>Read the VOXL's onboard state-estimate stream into ROS through MAVROS.</li>
         </ul></div><div><h4>How I take it further</h4><ul>
           <li>Anchor the map to an onboard visual-inertial / SLAM pose so it stays consistent on real flights.</li>
           <li>Grow the local map into an occupancy map for longer routes.</li>
         </ul></div></div>
-        {chips(["World-frame mapping", "Occupancy mapping", "State estimation", "ROS/ROS2"])}
+        {chips(["Obstacle memory", "Occupancy mapping", "State estimation", "ROS/ROS2"])}
       </div></article>
 
-      <article class="phase reveal" id="ph-uncertainty"><span class="pnum">3</span><div>
-        <h3>Uncertainty handling</h3><p class="pq">How wrong can the perception be, and what does that cost?</p>
+      <article class="phase reveal" id="ph-error"><span class="pnum">3</span><div>
+        <h3>Depth error</h3><p class="pq">How wrong can the camera's distance be?</p>
         <div class="pcols"><div><h4>What I have done</h4><ul>
-          <li>Formulated three perception uncertainties of a single forward camera: range error of monocular depth, narrow
-            field of view, and map erasure of unseen obstacles.</li>
-          <li>Paired each uncertainty with an explicit safety layer around the learned policy.</li>
+          <li>Measured how the error of the estimated depth grows with distance.</li>
           <li>Fitted one depth-error model and used it everywhere: in the memory, the planner and the barrier filter.</li>
         </ul></div><div><h4>How I take it further</h4><ul>
           <li>Refit the depth-error model from real flight data, so the bounds match the hardware camera.</li>
-          <li>Use the estimated uncertainty to adapt speed and safety margins online.</li>
+          <li>Use the expected error to adapt speed and safety margins online.</li>
         </ul></div></div>
         {chips(["Error modelling", "Chance constraints", "Robot perception"])}
       </div></article>
@@ -354,10 +349,10 @@ sas = hero("blue", "Safe Autonomous Systems (SAS) Lab",
       </div></article>
 
       <article class="phase reveal" id="ph-safety"><span class="pnum">6</span><div>
-        <h3>Safety</h3><p class="pq">A last, checkable guarantee before any command reaches the motors.</p>
+        <h3>Safety</h3><p class="pq">A last check before any command reaches the motors.</p>
         <div class="pcols"><div><h4>What I have done</h4><ul>
-          <li>A composite control-barrier filter with one constraint per obstacle region keeps commands in a safe set, even
-            when the policy or the perception is wrong.</li>
+          <li>A control-barrier filter checks every command and corrects it when it would bring the robot too close to an
+            obstacle.</li>
           <li>Re-implemented a published high-order CBF quadratic-program (HOCBF-QP) safety filter for a velocity-commanded
             robot as a benchmark.</li>
           <li>Action shielding, plus velocity and output limits, around every learned policy.</li>
@@ -384,8 +379,8 @@ sas = hero("blue", "Safe Autonomous Systems (SAS) Lab",
       <article class="phase reveal" id="ph-eval"><span class="pnum">8</span><div>
         <h3>Evaluation</h3><p class="pq">Does a change really help? Decide with data.</p>
         <div class="pcols"><div><h4>What I have done</h4><ul>
-          <li>Fixed held-out test sets (900+ unseen rooms), paired comparisons against published baselines, statistics
-            corrected for multiple comparisons, and failure-mode analysis.</li>
+          <li>Fixed test rooms that are never used in training, comparisons against baseline methods, and failure-mode
+            analysis.</li>
           <li>Go/no-go criteria written before each experiment.</li>
           <li>The full stack reached the goal in <span class="stat">72.0%</span> of cluttered flights (64.7% collision-free),
             vs. 28.3% for an end-to-end policy on raw RGB and 61.0% for a keep-out filter that trusts camera ranges as exact;
@@ -443,10 +438,8 @@ sas = hero("blue", "Safe Autonomous Systems (SAS) Lab",
 <section class="band light"><div class="wrap reveal">
   <h2>Selected publications</h2>
   <ol class="pubs">
-    <li>{ME} and H. Jafarnejadsani, &ldquo;Goal-Directed Monocular Navigation for a Micro-Aerial Vehicle in Unknown Indoor
-      Clutter,&rdquo; <span class="venue">IEEE SoutheastCon 2027</span>. <span class="tag">Accepted</span></li>
-    <li>{ME} and H. Jafarnejadsani, &ldquo;Uncertainty-Aware Vision-Based Navigation of Aerial Robots with a Single
-      Camera,&rdquo; <span class="venue">IEEE ARSO 2027</span>. <span class="tag">Under review</span></li>
+    <li>&ldquo;Goal-Directed Monocular Navigation for a Micro-Aerial Vehicle in Unknown Indoor Clutter,&rdquo;
+      <span class="venue">IEEE SoutheastCon 2027</span>. <span class="tag">Accepted</span></li>
   </ol>
   {PUB_NOTE}
 </div></section>
@@ -635,25 +628,20 @@ page("bioprinter.html", "3D bio-printer controller", "industry", bio, (INDUSTRY,
 ME = "Y. Hasanpoor"
 PUBS = [
     (2027, dict(title="Goal-Directed Monocular Navigation for a Micro-Aerial Vehicle in Unknown Indoor Clutter",
-                authors="Y. Hasanpoor, H. Jafarnejadsani", venue="IEEE SoutheastCon 2027", status="Accepted",
+                authors="", venue="IEEE SoutheastCon 2027", status="Accepted",
                 img="pub_secon.webp", fig="paper",
+                video="goal-directed.mp4", poster="vid_secon.webp", vlen="1:20", vnote="Video demonstration, no sound",
                 abstract="A small quadrotor flies to a goal through unknown indoor clutter with only one forward camera. "
                          "Each image becomes metric depth (Depth Anything V2) and five range readings; a learned policy "
                          "proposes a velocity, and a short memory, a motion-primitive scorer and a control-barrier filter "
                          "keep it off obstacles. In simulation it reaches the goal in 72.0% of cluttered flights, versus "
                          "28.3% for a policy trained on raw images.")),
-    (2027, dict(title="Uncertainty-Aware Vision-Based Navigation of Aerial Robots with a Single Camera",
-                authors="Y. Hasanpoor, H. Jafarnejadsani", venue="IEEE ARSO 2027", status="Under review",
-                img="pub_arso.webp", fig="paper",
-                abstract="With one forward camera, a robot faces three uncertainties: depth that over-reads range, a narrow "
-                         "view, and maps that erase obstacles the camera never saw again. A motion-primitive planner, a "
-                         "world-frame camera map and a composite control-barrier filter handle each one. On 900 unseen "
-                         "rooms the system comes within 1 m of the goal in 91.4% of flights, against 27.6% for MonoNav.")),
     (2025, dict(title="Multimodal signal fusion for stress detection using deep neural networks: a novel approach for "
                       "converting 1D signals to unified 2D images",
                 authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="Signal, Image and Video Processing (Springer Nature), vol. 19, no. 13, art. 1129",
-                doi="10.1007/s11760-025-04734-z", pub="Springer", img="pub_fusion.webp",
+                doi="10.1007/s11760-025-04734-z", pub="Springer", img="pub_fusion.webp", video="multimodal-fusion.mp4", poster="vid_fusion.webp",
+                vlen="1:29", vnote="Short explanation, with sound", vtt="multimodal-fusion.vtt",
                 abstract="PPG, skin-response (GSR) and acceleration signals are fused into 2D image matrices so a CNN can "
                          "learn timing and cross-signal patterns together. Re-ordering the fused signals into several "
                          "formats and training in stages raises test accuracy from 92.57% to 95.86%.")),
@@ -661,37 +649,43 @@ PUBS = [
                       "Wavelet Transform and Convolutional Neural Network on Resource-Constrained Microcontrollers",
                 authors="Y. Hasanpoor, A. Rostami, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="32nd International Conference on Electrical Engineering (ICEE)",
-                doi="10.1109/ICEE63041.2024.10668302", pub="IEEE Xplore", img="pub_mcu.webp",
+                doi="10.1109/ICEE63041.2024.10668302", pub="IEEE Xplore", img="pub_mcu.webp", video="stress-microcontroller.mp4", poster="vid_mcu.webp",
+                vlen="1:09", vnote="Short explanation, with sound", vtt="stress-microcontroller.vtt",
                 abstract="A CNN on wavelet images of wrist PPG detects stress with 93.7% accuracy on WESAD. Pruning and "
                          "quantization shrink it to 1.6 MB so it runs on a microcontroller with 2 MB flash and 512 KB RAM.")),
     (2023, dict(title="Continuous Wavelet Transformation and VGG16 Deep Neural Network for Stress Classification in PPG Signals",
                 authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="9th International Conference on Control, Instrumentation and Automation (ICCIA)",
-                doi="10.1109/ICCIA61416.2023.10506323", pub="IEEE Xplore", img="pub_vgg.webp",
+                doi="10.1109/ICCIA61416.2023.10506323", pub="IEEE Xplore", img="pub_vgg.webp", video="wavelet-vgg16.mp4", poster="vid_vgg.webp",
+                vlen="1:16", vnote="Short explanation, with sound", vtt="wavelet-vgg16.vtt",
                 abstract="PPG signals are cleaned with a Kalman filter, turned into continuous-wavelet images and "
                          "classified with VGG16, reaching up to 98% training accuracy across stress scenarios.")),
     (2023, dict(title="Wavelet-Based Analysis of Photoplethysmogram for Stress Detection Using Convolutional Neural Networks",
                 authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="11th RSI International Conference on Robotics and Mechatronics (ICRoM)",
-                doi="10.1109/ICRoM60803.2023.10412512", pub="IEEE Xplore", img="pub_wavelet.webp",
+                doi="10.1109/ICRoM60803.2023.10412512", pub="IEEE Xplore", img="pub_wavelet.webp", video="wavelet-cnn.mp4", poster="vid_wav.webp",
+                vlen="1:11", vnote="Short explanation, with sound", vtt="wavelet-cnn.vtt",
                 abstract="Stress and meditation states are recognised from PPG using wavelet transforms, Kalman filtering "
                          "and a CNN, with about 95.6% test accuracy on the WESAD dataset.")),
     (2022, dict(title="Stress Detection Using PPG Signal and Combined Deep CNN-MLP Network",
                 authors="Y. Hasanpoor, K. Motaman, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="29th Iranian Conference on Biomedical Engineering (ICBME)",
-                doi="10.1109/ICBME57741.2022.10052957", pub="IEEE Xplore", img="pub_cnnmlp.webp",
+                doi="10.1109/ICBME57741.2022.10052957", pub="IEEE Xplore", img="pub_cnnmlp.webp", video="cnn-mlp.mp4", poster="vid_mlp.webp",
+                vlen="1:12", vnote="Short explanation, with sound", vtt="cnn-mlp.vtt",
                 abstract="A combined CNN and MLP network detects stress from PPG on the UBFC-Phys dataset, with about "
                          "82% accuracy.")),
     (2022, dict(title="Stress Assessment with Convolutional Neural Network Using PPG Signals",
                 authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="10th RSI International Conference on Robotics and Mechatronics (ICRoM)",
-                doi="10.1109/ICRoM57054.2022.10025071", pub="IEEE Xplore", img="pub_rawppg.webp",
+                doi="10.1109/ICRoM57054.2022.10025071", pub="IEEE Xplore", img="pub_rawppg.webp", video="raw-ppg-cnn.mp4", poster="vid_cnn.webp",
+                vlen="1:21", vnote="Short explanation, with sound", vtt="raw-ppg-cnn.vtt",
                 abstract="An adaptive CNN with an MLP head separates normal from stressful events directly from raw PPG "
                          "signals of the WESAD dataset, with 96.7% accuracy.")),
     (2022, dict(title="Respiratory Events Estimation From PPG Signals Using a Simple Peak Detection Algorithm",
                 authors="M. Suleman, K. Motaman, Y. Hasanpoor, M. Ghamari, K. Alipour, M. Zadeh",
                 venue="29th Iranian Conference on Biomedical Engineering (ICBME)",
-                doi="10.1109/ICBME57741.2022.10052943", pub="IEEE Xplore", img="pub_resp.webp",
+                doi="10.1109/ICBME57741.2022.10052943", pub="IEEE Xplore", img="pub_resp.webp", video="respiratory-events.mp4", poster="vid_resp.webp",
+                vlen="1:08", vnote="Short explanation, with sound", vtt="respiratory-events.vtt",
                 abstract="A simple peak-detection method finds when each breath happens from a PPG signal, not only the "
                          "breathing rate.")),
 ]
@@ -699,17 +693,24 @@ PUBS = [
 
 def pubcard(p):
     au = p["authors"].replace(ME, "<strong>" + ME + "</strong>")
+    aup = '<p class="pau">' + au + "</p>" if au else ""      # unpublished papers are listed without authors
     link = "https://doi.org/" + p["doi"] if p.get("doi") else None
     badge = f'<span class="pbadge {"acc" if p.get("status") == "Accepted" else "rev"}">{p["status"]}</span>' if p.get("status") else ""
     cap = "Figure from the paper" if p.get("fig") == "paper" else "Illustration of the method"
     img = f'<img src="img/pubs/{p["img"]}" alt="" loading="lazy">'
     fig = (f'<a class="pfig" href="{link}" target="_blank" rel="noopener">{img}</a>' if link
            else f'<span class="pfig">{img}</span>') + f'<span class="pcap">{cap}</span>'
+    if p.get("video"):                                   # the picture becomes a play button that opens the player
+        vtt = f' data-vtt="video/{p["vtt"]}"' if p.get("vtt") else ""
+        fig = (f'<button type="button" class="pfig pvid" data-video="video/{p["video"]}"{vtt} data-title="{p["title"]}" '
+               f'aria-label="Play video: {p["title"]}"><img src="img/pubs/{p["poster"]}" alt="" loading="lazy">'
+               f'<i class="pplay" aria-hidden="true"></i><span class="plen">{p["vlen"]}</span></button>'
+               f'<span class="pcap">{p["vnote"]}</span>')
     title = (f'<a href="{link}" target="_blank" rel="noopener">{p["title"]}</a>' if link else p["title"])
     more = (f'<a class="btn-doi" href="{link}" target="_blank" rel="noopener">Read on {p["pub"]} &#8599;</a>'
             f'<span class="doi">DOI: {p["doi"]}</span>') if link else '<span class="doi">DOI will be added when published</span>'
     return (f'<article class="pcard reveal"><div class="pfigwrap">{fig}</div><div class="pbody">'
-            f'<h3>{title}</h3><p class="pau">{au}</p><p class="pven"><em>{p["venue"]}</em> {badge}</p>'
+            f'<h3>{title}</h3>{aup}<p class="pven"><em>{p["venue"]}</em> {badge}</p>'
             f'<p class="pabs">{p["abstract"]}</p><div class="pmore">{more}</div></div></article>')
 
 
@@ -720,7 +721,7 @@ pub_body = "".join(
 publications = f'''
 <header class="band blue"><div class="wrap">
   <h1>Publications</h1>
-  <p class="lead">From wearable stress detection to camera-only navigation of aerial robots. Newest first; click a paper to
+  <p class="lead">From wearable stress detection to camera-only navigation of aerial robots. Newest first; click a title to
     open it at the publisher.</p>
   <div class="ynav">{"".join(f'<a href="#y{y}">{y}</a>' for y in years)}</div>
 </div></header>

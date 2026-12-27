@@ -1,0 +1,76 @@
+WEBVTT
+
+00:01.300 --> 00:05.020 line:88%
+How can one network learn from many different sensors at once?
+
+00:05.340 --> 00:08.430 line:88%
+Every sensor has its own rate and its own shape.
+
+00:08.430 --> 00:13.000 line:88%
+Most methods process them separately, or combine them in one fixed way,
+
+00:13.000 --> 00:15.060 line:88%
+and miss the links between them.
+
+00:15.380 --> 00:17.815 line:88%
+We propose a simple way to fuse them.
+
+00:17.815 --> 00:20.447 line:88%
+Samples are repeated to match the rates,
+
+00:20.447 --> 00:23.540 line:88%
+then stacked as the columns of a single matrix.
+
+00:23.860 --> 00:26.780 line:88%
+A color map turns this matrix into an image.
+
+00:27.100 --> 00:30.604 line:88%
+Reordering the signals gives new views of the same data,
+
+00:30.604 --> 00:33.670 line:88%
+so the training set grows without new recordings.
+
+00:33.990 --> 00:36.948 line:88%
+A convolutional network learns from one order.
+
+00:36.948 --> 00:38.812 line:88%
+Its features are then frozen,
+
+00:38.812 --> 00:41.770 line:88%
+and the classifier is refined with the others.
+
+00:42.090 --> 00:44.413 line:88%
+The method is not tied to one task.
+
+00:44.413 --> 00:48.328 line:88%
+Other signals, such as muscle activity or skin temperature,
+
+00:48.328 --> 00:52.840 line:88%
+can join the same image, for health monitoring and wearable devices.
+
+00:53.160 --> 00:56.912 line:88%
+As a test case, we chose stress detection, using WESAD,
+
+00:56.912 --> 01:01.550 line:88%
+a public dataset that records all three signals from fifteen people.
+
+01:01.870 --> 01:04.124 line:88%
+On a person never seen in training,
+
+01:04.124 --> 01:07.279 line:88%
+we reach ninety-five point nine percent accuracy,
+
+01:07.279 --> 01:11.400 line:88%
+above the ninety-one percent reported by earlier fusion methods.
+
+01:11.720 --> 01:15.704 line:88%
+The contribution is one image that can fuse many signals,
+
+01:15.704 --> 01:18.570 line:88%
+and extra training data at no extra cost.
+
+01:18.890 --> 01:23.827 line:88%
+For the full formulation and details, please refer to our paper in Signal,
+
+01:23.827 --> 01:27.430 line:88%
+Image and Video Processing, available on SpringerLink.

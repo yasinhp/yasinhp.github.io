@@ -1,0 +1,67 @@
+WEBVTT
+
+00:01.300 --> 00:04.850 line:86%
+Can a network read stress directly from a raw pulse signal?
+
+00:05.170 --> 00:08.175 line:86%
+Classical methods first need hand-made features,
+
+00:08.175 --> 00:12.120 line:86%
+such as peaks and intervals, before they can classify a signal.
+
+00:12.440 --> 00:16.038 line:86%
+We use a one-dimensional convolutional network instead.
+
+00:16.038 --> 00:18.785 line:86%
+A small frame slides along the pulse wave,
+
+00:18.785 --> 00:23.560 line:86%
+the network learns its own features, and a classifier makes the decision.
+
+00:23.880 --> 00:25.406 line:86%
+The network is adaptive.
+
+00:25.406 --> 00:29.348 line:86%
+Its last convolutional layer adjusts to the size of its input,
+
+00:29.348 --> 00:32.400 line:86%
+so different signal lengths fit the same design.
+
+00:32.720 --> 00:34.199 line:86%
+We tested it on WESAD,
+
+00:34.199 --> 00:39.039 line:86%
+a public dataset with wrist signals from fifteen people, in five states,
+
+00:39.039 --> 00:41.190 line:86%
+including stress and meditation.
+
+00:41.510 --> 00:42.422 line:86%
+For one person,
+
+00:42.422 --> 00:47.648 line:86%
+the network separates stress from normal with ninety-six point seven percent accuracy.
+
+00:47.648 --> 00:52.085 line:86%
+For all fifteen people together, it reaches ninety-two point one percent,
+
+00:52.085 --> 00:56.400 line:86%
+and eighty point three percent when it must tell all five states apart.
+
+00:56.720 --> 00:59.016 line:86%
+We also studied personal baselines.
+
+00:59.016 --> 01:04.200 line:86%
+Differences between people lower the accuracy by about five percent on average.
+
+01:04.520 --> 01:09.008 line:86%
+The contribution is an adaptive network that needs no hand-made features,
+
+01:09.008 --> 01:12.450 line:86%
+and a study of how personal baselines affect the result.
+
+01:12.770 --> 01:16.977 line:86%
+For the full method and details, please refer to our paper,
+
+01:16.977 --> 01:18.760 line:86%
+available on IEEE Xplore.

@@ -1,0 +1,61 @@
+WEBVTT
+
+00:01.300 --> 00:05.550 line:86%
+How much can a network learn from a pulse signal, with no filtering at all?
+
+00:05.870 --> 00:08.613 line:86%
+Pulse signals from a wristband carry noise,
+
+00:08.613 --> 00:11.229 line:86%
+from movement and from the sensor itself.
+
+00:11.229 --> 00:13.526 line:86%
+The usual answer is to filter first.
+
+00:13.526 --> 00:17.290 line:86%
+We asked whether a network can handle this noise by itself.
+
+00:17.610 --> 00:21.372 line:86%
+The signal is only scaled between minus one and plus one.
+
+00:21.372 --> 00:24.210 line:86%
+Convolutional layers then extract features,
+
+00:24.210 --> 00:27.180 line:86%
+and fully connected layers make the decision.
+
+00:27.500 --> 00:30.145 line:86%
+We trained and tested it on UBFC-Phys,
+
+00:30.145 --> 00:34.113 line:86%
+a public dataset with fifty-six people, who first rested,
+
+00:34.113 --> 00:36.410 line:86%
+and then gave a stressful speech.
+
+00:36.730 --> 00:40.918 line:86%
+We compared different designs, changing the frame size, the filter size,
+
+00:40.918 --> 00:42.780 line:86%
+the subsampling, and the stride.
+
+00:43.100 --> 00:47.704 line:86%
+The best design used long frames, strong subsampling, and a short stride.
+
+00:47.704 --> 00:50.984 line:86%
+It reached eighty-two percent accuracy on test data.
+
+00:50.984 --> 00:55.840 line:86%
+Adding a filter before the network lowered the accuracy by about two percent.
+
+00:56.160 --> 01:00.559 line:86%
+The contribution is a network that works on unfiltered pulse signals,
+
+01:00.559 --> 01:04.130 line:86%
+and a comparison that shows which design choices matter.
+
+01:04.450 --> 01:08.664 line:86%
+For the full method and details, please refer to our paper,
+
+01:08.664 --> 01:10.450 line:86%
+available on IEEE Xplore.

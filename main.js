@@ -191,3 +191,35 @@
     });
   });
 })();
+
+/* Paper videos (Publications): the picture opens a player; nothing is loaded before the click. */
+(function () {
+  "use strict";
+  var btns = document.querySelectorAll(".pvid");
+  if (!btns.length) return;
+  var box = document.createElement("dialog");
+  box.className = "vbox";
+  box.innerHTML = '<div class="vhead"><span></span><button type="button" class="vclose">Close</button></div>';
+  document.body.appendChild(box);
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = document.createElement("video");
+      v.controls = true; v.playsInline = true; v.src = b.dataset.video;
+      if (b.dataset.vtt) {
+        var t = document.createElement("track");
+        t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt;
+        v.appendChild(t);
+      }
+      box.querySelector(".vhead span").textContent = b.dataset.title;
+      box.setAttribute("aria-label", b.dataset.title);
+      box.appendChild(v);
+      box.showModal();
+      var p = v.play(); if (p) p.catch(function () {});
+    });
+  });
+  box.querySelector(".vclose").addEventListener("click", function () { box.close(); });
+  box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+  box.addEventListener("close", function () {
+    var v = box.querySelector("video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
+  });
+})();

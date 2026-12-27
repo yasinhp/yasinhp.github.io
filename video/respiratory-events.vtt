@@ -1,0 +1,58 @@
+WEBVTT
+
+00:01.300 --> 00:04.690 line:86%
+Can a simple light sensor tell us the moment of each breath?
+
+00:05.010 --> 00:08.241 line:86%
+Breathing rate is an early warning sign in patients,
+
+00:08.241 --> 00:10.603 line:86%
+yet it is still often counted by hand.
+
+00:10.603 --> 00:14.145 line:86%
+Earlier algorithms estimate the rate from a pulse signal,
+
+00:14.145 --> 00:17.190 line:86%
+but they do not tell us when each breath happens.
+
+00:17.510 --> 00:20.041 line:86%
+Breathing leaves traces in the pulse signal.
+
+00:20.041 --> 00:23.780 line:86%
+It changes the height, the baseline, and the timing of the beats.
+
+00:24.100 --> 00:28.194 line:86%
+In the frequency domain, breathing lies well below the heart rate,
+
+00:28.194 --> 00:30.800 line:86%
+so a low-pass filter can separate the two.
+
+00:31.120 --> 00:34.097 line:86%
+We filter the signal, invert it, and smooth it.
+
+00:34.097 --> 00:36.820 line:86%
+Then, each remaining peak marks one breath.
+
+00:37.140 --> 00:39.980 line:86%
+We tested the method on two public datasets,
+
+00:39.980 --> 00:42.690 line:86%
+with ninety-five recordings from patients.
+
+00:43.010 --> 00:47.545 line:86%
+The mean error is about one point six breaths per minute on the first dataset,
+
+00:47.545 --> 00:51.440 line:86%
+and two point one on the second, where the signal quality is lower.
+
+00:51.760 --> 00:56.189 line:86%
+The contribution is a simple algorithm that gives the time of each breath,
+
+00:56.189 --> 00:59.480 line:86%
+not only the rate, without special breathing equipment.
+
+00:59.800 --> 01:04.007 line:86%
+For the full method and details, please refer to our paper,
+
+01:04.007 --> 01:05.790 line:86%
+available on IEEE Xplore.

@@ -1,0 +1,64 @@
+WEBVTT
+
+00:01.300 --> 00:04.130 line:86%
+When does a signal change, and at which frequency?
+
+00:04.450 --> 00:07.658 line:86%
+Under stress, the pulse changes from moment to moment.
+
+00:07.658 --> 00:10.985 line:86%
+A Fourier transform shows which frequencies are present,
+
+00:10.985 --> 00:12.470 line:86%
+but not when they appear.
+
+00:12.790 --> 00:15.579 line:86%
+A wavelet transform answers both questions.
+
+00:15.579 --> 00:19.081 line:86%
+A short wave is stretched, and moved along the signal,
+
+00:19.081 --> 00:22.000 line:86%
+and each match becomes one point in an image.
+
+00:22.320 --> 00:24.899 line:86%
+In these images, calm pulses look smooth,
+
+00:24.899 --> 00:27.100 line:86%
+while stress brings abrupt changes.
+
+00:27.420 --> 00:30.405 line:86%
+After noise is removed with a Kalman filter,
+
+00:30.405 --> 00:34.001 line:86%
+a simple convolutional network learns these patterns,
+
+00:34.001 --> 00:37.190 line:86%
+from images of sixty-four by sixty-four pixels.
+
+00:37.510 --> 00:41.339 line:86%
+We tested it on WESAD, a public dataset of fifteen people,
+
+00:41.339 --> 00:45.630 line:86%
+and compared periods of stress with periods of guided meditation.
+
+00:45.950 --> 00:50.588 line:86%
+The network reaches a test accuracy of about ninety-five point six percent,
+
+00:50.588 --> 00:52.690 line:86%
+after only twenty training epochs.
+
+00:53.010 --> 00:57.762 line:86%
+The contribution is a simple network that sees time and frequency together,
+
+00:57.762 --> 00:59.789 line:86%
+and trains in seconds per epoch,
+
+00:59.789 --> 01:02.450 line:86%
+a step toward real-time stress monitoring.
+
+01:02.770 --> 01:06.984 line:86%
+For the full method and details, please refer to our paper,
+
+01:06.984 --> 01:08.770 line:86%
+available on IEEE Xplore.

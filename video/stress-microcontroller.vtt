@@ -1,0 +1,67 @@
+WEBVTT
+
+00:01.300 --> 00:04.390 line:86%
+Can a deep network fit inside a wearable device?
+
+00:04.710 --> 00:07.930 line:86%
+Deep networks can detect stress, but they are large.
+
+00:07.930 --> 00:10.965 line:86%
+Ours first needed nineteen point three megabytes,
+
+00:10.965 --> 00:13.380 line:86%
+while the microcontroller has only two.
+
+00:13.700 --> 00:15.810 line:86%
+The network reads wavelet images,
+
+00:15.810 --> 00:19.200 line:86%
+made from ten-second windows of a wrist pulse signal.
+
+00:19.520 --> 00:21.157 line:86%
+We shrink it in two steps.
+
+00:21.157 --> 00:24.494 line:86%
+First, pruning removes the weights that matter least,
+
+00:24.494 --> 00:27.390 line:86%
+and cuts the size to six point four megabytes.
+
+00:27.710 --> 00:28.033 line:86%
+Then,
+
+00:28.033 --> 00:32.550 line:86%
+quantization stores each number with eight bits instead of thirty-two.
+
+00:32.550 --> 00:35.260 line:86%
+The size falls to one point six megabytes.
+
+00:35.580 --> 00:39.700 line:86%
+The working memory falls as well, to three hundred and two kilobytes.
+
+00:39.700 --> 00:41.670 line:86%
+Now the network fits on the chip.
+
+00:41.990 --> 00:43.833 line:86%
+On the public WESAD dataset,
+
+00:43.833 --> 00:47.586 line:86%
+accuracy on the chip is ninety-three point seven percent,
+
+00:47.586 --> 00:49.758 line:86%
+the same as the original network.
+
+00:49.758 --> 00:52.260 line:86%
+Each image takes about twelve seconds.
+
+00:52.580 --> 00:57.344 line:86%
+The contribution is a complete path from a trained network to a working device,
+
+00:57.344 --> 01:00.600 line:86%
+for daily monitoring, driving safety, and health care.
+
+01:00.920 --> 01:05.134 line:86%
+For the full method and details, please refer to our paper,
+
+01:05.134 --> 01:06.920 line:86%
+available on IEEE Xplore.

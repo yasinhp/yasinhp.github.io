@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230d47a1'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Georgia'%3EYH%3C/text%3E%3C/svg%3E">
   
-  <link rel="stylesheet" href="style.css?v=26">
+  <link rel="stylesheet" href="style.css?v=28">
 </head>
 <body>
 <nav class="top"><div class="wrap"><a class="brand" href="index.html">Yasin Hasanpoor</a><div class="tabs"><a class="tab" href="index.html">About</a><a class="tab" href="education.html">Education</a><a class="tab" href="publications.html">Publications</a><div class="drop"><a class="tab on" href="sas-lab.html">Academic Background <span class="caret">&#9662;</span></a><div class="menu"><a href="sas-lab.html">SAS Lab: aerial &amp; ground robots</a><a href="asr-lab.html">ASR Lab: wearable AI</a><a href="teaching.html">Teaching</a></div></div><div class="drop"><a class="tab" href="innodiba.html">Industry Background <span class="caret">&#9662;</span></a><div class="menu"><a href="innodiba.html">Innodiba GmbH</a><a href="solar-robot.html">Solar-panel cleaning robot</a><a href="bioprinter.html">3D bio-printer controller</a></div></div><a class="tab" href="contact.html">Contact</a></div></div></nav>
@@ -34,7 +34,7 @@
         what I have built, and how I take it further.</p>
       <ol class="pipeline">
         <li><a href="#ph-perception">Perception</a></li><li><a href="#ph-mapping">Mapping &amp; SLAM</a></li>
-        <li><a href="#ph-uncertainty">Uncertainty</a></li><li><a href="#ph-decision">Decision</a></li>
+        <li><a href="#ph-error">Depth error</a></li><li><a href="#ph-decision">Decision</a></li>
         <li><a href="#ph-planning">Planning</a></li><li><a href="#ph-safety">Safety</a></li>
         <li><a href="#ph-deploy">Control &amp; deployment</a></li><li><a href="#ph-eval">Evaluation</a></li>
       </ol>
@@ -55,27 +55,24 @@
       <article class="phase reveal" id="ph-mapping"><span class="pnum">2</span><div>
         <h3>Mapping, localization &amp; SLAM</h3><p class="pq">Where am I, and where were the obstacles I can no longer see?</p>
         <div class="pcols"><div><h4>What I have done</h4><ul>
-          <li>Built a world-frame camera map that keeps obstacles after they leave the image, so a wall beside the drone is
-            not forgotten.</li>
-          <li>Added a short obstacle memory that feeds the policy and the safety layers.</li>
+          <li>Added a short obstacle memory that feeds the policy and the safety layers, so an obstacle that has just left
+            the image is not forgotten.</li>
           <li>Read the VOXL's onboard state-estimate stream into ROS through MAVROS.</li>
         </ul></div><div><h4>How I take it further</h4><ul>
           <li>Anchor the map to an onboard visual-inertial / SLAM pose so it stays consistent on real flights.</li>
           <li>Grow the local map into an occupancy map for longer routes.</li>
         </ul></div></div>
-        <ul class="chips"><li>World-frame mapping</li><li>Occupancy mapping</li><li>State estimation</li><li>ROS/ROS2</li></ul>
+        <ul class="chips"><li>Obstacle memory</li><li>Occupancy mapping</li><li>State estimation</li><li>ROS/ROS2</li></ul>
       </div></article>
 
-      <article class="phase reveal" id="ph-uncertainty"><span class="pnum">3</span><div>
-        <h3>Uncertainty handling</h3><p class="pq">How wrong can the perception be, and what does that cost?</p>
+      <article class="phase reveal" id="ph-error"><span class="pnum">3</span><div>
+        <h3>Depth error</h3><p class="pq">How wrong can the camera's distance be?</p>
         <div class="pcols"><div><h4>What I have done</h4><ul>
-          <li>Formulated three perception uncertainties of a single forward camera: range error of monocular depth, narrow
-            field of view, and map erasure of unseen obstacles.</li>
-          <li>Paired each uncertainty with an explicit safety layer around the learned policy.</li>
+          <li>Measured how the error of the estimated depth grows with distance.</li>
           <li>Fitted one depth-error model and used it everywhere: in the memory, the planner and the barrier filter.</li>
         </ul></div><div><h4>How I take it further</h4><ul>
           <li>Refit the depth-error model from real flight data, so the bounds match the hardware camera.</li>
-          <li>Use the estimated uncertainty to adapt speed and safety margins online.</li>
+          <li>Use the expected error to adapt speed and safety margins online.</li>
         </ul></div></div>
         <ul class="chips"><li>Error modelling</li><li>Chance constraints</li><li>Robot perception</li></ul>
       </div></article>
@@ -106,10 +103,10 @@
       </div></article>
 
       <article class="phase reveal" id="ph-safety"><span class="pnum">6</span><div>
-        <h3>Safety</h3><p class="pq">A last, checkable guarantee before any command reaches the motors.</p>
+        <h3>Safety</h3><p class="pq">A last check before any command reaches the motors.</p>
         <div class="pcols"><div><h4>What I have done</h4><ul>
-          <li>A composite control-barrier filter with one constraint per obstacle region keeps commands in a safe set, even
-            when the policy or the perception is wrong.</li>
+          <li>A control-barrier filter checks every command and corrects it when it would bring the robot too close to an
+            obstacle.</li>
           <li>Re-implemented a published high-order CBF quadratic-program (HOCBF-QP) safety filter for a velocity-commanded
             robot as a benchmark.</li>
           <li>Action shielding, plus velocity and output limits, around every learned policy.</li>
@@ -136,8 +133,8 @@
       <article class="phase reveal" id="ph-eval"><span class="pnum">8</span><div>
         <h3>Evaluation</h3><p class="pq">Does a change really help? Decide with data.</p>
         <div class="pcols"><div><h4>What I have done</h4><ul>
-          <li>Fixed held-out test sets (900+ unseen rooms), paired comparisons against published baselines, statistics
-            corrected for multiple comparisons, and failure-mode analysis.</li>
+          <li>Fixed test rooms that are never used in training, comparisons against baseline methods, and failure-mode
+            analysis.</li>
           <li>Go/no-go criteria written before each experiment.</li>
           <li>The full stack reached the goal in <span class="stat">72.0%</span> of cluttered flights (64.7% collision-free),
             vs. 28.3% for an end-to-end policy on raw RGB and 61.0% for a keep-out filter that trusts camera ranges as exact;
@@ -211,10 +208,8 @@
 <section class="band light"><div class="wrap reveal">
   <h2>Selected publications</h2>
   <ol class="pubs">
-    <li><span class="me">Y. Hasanpoor</span> and H. Jafarnejadsani, &ldquo;Goal-Directed Monocular Navigation for a Micro-Aerial Vehicle in Unknown Indoor
-      Clutter,&rdquo; <span class="venue">IEEE SoutheastCon 2027</span>. <span class="tag">Accepted</span></li>
-    <li><span class="me">Y. Hasanpoor</span> and H. Jafarnejadsani, &ldquo;Uncertainty-Aware Vision-Based Navigation of Aerial Robots with a Single
-      Camera,&rdquo; <span class="venue">IEEE ARSO 2027</span>. <span class="tag">Under review</span></li>
+    <li>&ldquo;Goal-Directed Monocular Navigation for a Micro-Aerial Vehicle in Unknown Indoor Clutter,&rdquo;
+      <span class="venue">IEEE SoutheastCon 2027</span>. <span class="tag">Accepted</span></li>
   </ol>
   <p class="note-s">A selection; see all papers with abstracts on the <a href="publications.html">Publications</a> page, or on <a href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a>.</p>
 </div></section>
@@ -222,8 +217,8 @@
 </main>
 <footer><div class="wrap"><span>&copy; 2026 Yasin Hasanpoor</span>
   <span><a href="mailto:yhasanpo@stevens.edu">Email</a> &middot; <a href="https://scholar.google.com/citations?user=sS-b1pMAAAAJ">Google Scholar</a> &middot; <a href="https://www.linkedin.com/in/yasin-hasanpoor-366a53179">LinkedIn</a> &middot; <a href="https://github.com/yasinhp">GitHub</a> &middot; <a href="files/Yasin_Hasanpoor_CV.pdf">CV (PDF)</a></span></div></footer>
-<script src="main.js?v=26" defer></script>
-<script src="drone3d.js?v=26" defer></script>
-<script src="fleet3d.js?v=26" defer></script>
+<script src="main.js?v=28" defer></script>
+<script src="drone3d.js?v=28" defer></script>
+<script src="fleet3d.js?v=28" defer></script>
 </body>
 </html>
