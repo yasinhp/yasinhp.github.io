@@ -201,25 +201,50 @@
   box.className = "vbox";
   box.innerHTML = '<div class="vhead"><span></span><button type="button" class="vclose">Close</button></div>';
   document.body.appendChild(box);
+  var foot = document.createElement("div");
+  foot.className = "vfoot";
+  foot.innerHTML = '<button type="button" class="vlocal">YouTube not available? Play it here</button><a target="_blank" rel="noopener">Watch on YouTube &#8599;</a>';
+  var current = null;
+  function clear() {
+    var v = box.querySelector("video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
+    var f = box.querySelector("iframe"); if (f) f.remove();
+    foot.remove();
+  }
+  function playLocal(b) {
+    var v = document.createElement("video");
+    v.controls = true; v.playsInline = true; v.src = b.dataset.video;
+    if (b.dataset.vtt) {
+      var t = document.createElement("track");
+      t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt;
+      v.appendChild(t);
+    }
+    box.appendChild(v);
+    var p = v.play(); if (p) p.catch(function () {});
+  }
+  function playYouTube(b) {
+    var f = document.createElement("iframe");
+    f.title = b.dataset.title;
+    f.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    f.allowFullscreen = true;
+    f.referrerPolicy = "strict-origin-when-cross-origin";
+    f.src = "https://www.youtube-nocookie.com/embed/" + b.dataset.yt + "?autoplay=1&rel=0&playsinline=1";
+    box.appendChild(f);
+    foot.querySelector("a").href = "https://www.youtube.com/watch?v=" + b.dataset.yt;
+    box.appendChild(foot);
+  }
   btns.forEach(function (b) {
     b.addEventListener("click", function () {
-      var v = document.createElement("video");
-      v.controls = true; v.playsInline = true; v.src = b.dataset.video;
-      if (b.dataset.vtt) {
-        var t = document.createElement("track");
-        t.kind = "captions"; t.srclang = "en"; t.label = "English"; t.src = b.dataset.vtt;
-        v.appendChild(t);
-      }
+      current = b;
       box.querySelector(".vhead span").textContent = b.dataset.title;
       box.setAttribute("aria-label", b.dataset.title);
-      box.appendChild(v);
+      if (b.dataset.yt) playYouTube(b); else playLocal(b);
       box.showModal();
-      var p = v.play(); if (p) p.catch(function () {});
     });
+  });
+  foot.querySelector(".vlocal").addEventListener("click", function () {
+    clear(); playLocal(current); box.querySelector("video").focus();
   });
   box.querySelector(".vclose").addEventListener("click", function () { box.close(); });
   box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
-  box.addEventListener("close", function () {
-    var v = box.querySelector("video"); if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); }
-  });
+  box.addEventListener("close", clear);
 })();

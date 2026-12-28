@@ -663,9 +663,13 @@ button.pvid { position: relative; width: 100%; padding: 0; border: 0; cursor: po
 .pplay::after { content: ""; position: absolute; left: 24px; top: 19px; border-style: solid; border-width: 12px 0 12px 19px; border-color: transparent transparent transparent var(--blue); }
 .pvid:hover .pplay { transform: scale(1.1); }
 .plen { position: absolute; right: 9px; bottom: 9px; padding: 2px 8px; border-radius: 6px; background: rgba(8,14,24,0.82); color: #fff; font-size: 12.5px; }
-.vbox { width: min(1180px, 94vw, calc((100vh - 130px) * 16 / 9)); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 14px; background: #0c1626; color: #fff; overflow: hidden; }
+.vbox { width: min(1180px, 94vw, calc((100vh - 170px) * 16 / 9)); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 14px; background: #0c1626; color: #fff; overflow: hidden; }
 .vbox::backdrop { background: rgba(6,12,22,0.82); }
-.vbox video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+.vbox video, .vbox iframe { display: block; width: 100%; border: 0; aspect-ratio: 16 / 9; background: #000; }
 .vhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 12px 10px 18px; font-size: 15px; line-height: 1.35; }
 .vclose { flex: none; padding: 7px 16px; border: 1px solid rgba(255,255,255,0.45); border-radius: 999px; background: none; color: #fff; font: inherit; font-size: 14px; cursor: pointer; }
+.vfoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 18px; padding: 9px 18px; font-size: 14px; }
+.vfoot button { padding: 3px 0; border: 0; background: none; color: #c9d8ee; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.vfoot a { color: #9cc4ff; }
+.vfoot button:hover, .vfoot a:hover { color: #fff; }
 .vclose:hover { background: #fff; color: #0c1626; }

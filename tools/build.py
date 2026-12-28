@@ -10,7 +10,7 @@ SITE = "https://yasinhp.github.io/"
 GITHUB = "https://github.com/yasinhp"
 PAGES = []
 EMAIL = "yhasanpo@stevens.edu"
-ASSET_V = "28"  # bump after changing style.css / main.js / drone3d.js
+ASSET_V = "29"  # bump after changing style.css / main.js / drone3d.js
 ADDRESS = "Safe Autonomous Systems Lab, Department of Mechanical Engineering<br>Stevens Institute of Technology, Hoboken, NJ 07030, US"
 
 ACADEMIC = [("sas-lab.html", "SAS Lab: aerial &amp; ground robots"), ("asr-lab.html", "ASR Lab: wearable AI"), ("teaching.html", "Teaching")]
@@ -640,7 +640,7 @@ PUBS = [
                       "converting 1D signals to unified 2D images",
                 authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="Signal, Image and Video Processing (Springer Nature), vol. 19, no. 13, art. 1129",
-                doi="10.1007/s11760-025-04734-z", pub="Springer", img="pub_fusion.webp", video="multimodal-fusion.mp4", poster="vid_fusion.webp",
+                doi="10.1007/s11760-025-04734-z", pub="Springer", img="pub_fusion.webp", video="multimodal-fusion.mp4", yt="qA3E41EuP4c", poster="vid_fusion.webp",
                 vlen="1:29", vnote="Short explanation, with sound", vtt="multimodal-fusion.vtt",
                 abstract="PPG, skin-response (GSR) and acceleration signals are fused into 2D image matrices so a CNN can "
                          "learn timing and cross-signal patterns together. Re-ordering the fused signals into several "
@@ -649,35 +649,35 @@ PUBS = [
                       "Wavelet Transform and Convolutional Neural Network on Resource-Constrained Microcontrollers",
                 authors="Y. Hasanpoor, A. Rostami, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="32nd International Conference on Electrical Engineering (ICEE)",
-                doi="10.1109/ICEE63041.2024.10668302", pub="IEEE Xplore", img="pub_mcu.webp", video="stress-microcontroller.mp4", poster="vid_mcu.webp",
+                doi="10.1109/ICEE63041.2024.10668302", pub="IEEE Xplore", img="pub_mcu.webp", video="stress-microcontroller.mp4", yt="-UyShtSR6iQ", poster="vid_mcu.webp",
                 vlen="1:09", vnote="Short explanation, with sound", vtt="stress-microcontroller.vtt",
                 abstract="A CNN on wavelet images of wrist PPG detects stress with 93.7% accuracy on WESAD. Pruning and "
                          "quantization shrink it to 1.6 MB so it runs on a microcontroller with 2 MB flash and 512 KB RAM.")),
     (2023, dict(title="Continuous Wavelet Transformation and VGG16 Deep Neural Network for Stress Classification in PPG Signals",
                 authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="9th International Conference on Control, Instrumentation and Automation (ICCIA)",
-                doi="10.1109/ICCIA61416.2023.10506323", pub="IEEE Xplore", img="pub_vgg.webp", video="wavelet-vgg16.mp4", poster="vid_vgg.webp",
+                doi="10.1109/ICCIA61416.2023.10506323", pub="IEEE Xplore", img="pub_vgg.webp", video="wavelet-vgg16.mp4", yt="iWlw4M4w3AU", poster="vid_vgg.webp",
                 vlen="1:16", vnote="Short explanation, with sound", vtt="wavelet-vgg16.vtt",
                 abstract="PPG signals are cleaned with a Kalman filter, turned into continuous-wavelet images and "
                          "classified with VGG16, reaching up to 98% training accuracy across stress scenarios.")),
     (2023, dict(title="Wavelet-Based Analysis of Photoplethysmogram for Stress Detection Using Convolutional Neural Networks",
                 authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="11th RSI International Conference on Robotics and Mechatronics (ICRoM)",
-                doi="10.1109/ICRoM60803.2023.10412512", pub="IEEE Xplore", img="pub_wavelet.webp", video="wavelet-cnn.mp4", poster="vid_wav.webp",
+                doi="10.1109/ICRoM60803.2023.10412512", pub="IEEE Xplore", img="pub_wavelet.webp", video="wavelet-cnn.mp4", yt="SpVDqUsL9NQ", poster="vid_wav.webp",
                 vlen="1:11", vnote="Short explanation, with sound", vtt="wavelet-cnn.vtt",
                 abstract="Stress and meditation states are recognised from PPG using wavelet transforms, Kalman filtering "
                          "and a CNN, with about 95.6% test accuracy on the WESAD dataset.")),
     (2022, dict(title="Stress Detection Using PPG Signal and Combined Deep CNN-MLP Network",
                 authors="Y. Hasanpoor, K. Motaman, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="29th Iranian Conference on Biomedical Engineering (ICBME)",
-                doi="10.1109/ICBME57741.2022.10052957", pub="IEEE Xplore", img="pub_cnnmlp.webp", video="cnn-mlp.mp4", poster="vid_mlp.webp",
+                doi="10.1109/ICBME57741.2022.10052957", pub="IEEE Xplore", img="pub_cnnmlp.webp", video="cnn-mlp.mp4", yt="Lc-YYQrOtIo", poster="vid_mlp.webp",
                 vlen="1:12", vnote="Short explanation, with sound", vtt="cnn-mlp.vtt",
                 abstract="A combined CNN and MLP network detects stress from PPG on the UBFC-Phys dataset, with about "
                          "82% accuracy.")),
     (2022, dict(title="Stress Assessment with Convolutional Neural Network Using PPG Signals",
                 authors="Y. Hasanpoor, B. Tarvirdizadeh, K. Alipour, M. Ghamari",
                 venue="10th RSI International Conference on Robotics and Mechatronics (ICRoM)",
-                doi="10.1109/ICRoM57054.2022.10025071", pub="IEEE Xplore", img="pub_rawppg.webp", video="raw-ppg-cnn.mp4", poster="vid_cnn.webp",
+                doi="10.1109/ICRoM57054.2022.10025071", pub="IEEE Xplore", img="pub_rawppg.webp", video="raw-ppg-cnn.mp4", yt="E9N7t6aFBIU", poster="vid_cnn.webp",
                 vlen="1:21", vnote="Short explanation, with sound", vtt="raw-ppg-cnn.vtt",
                 abstract="An adaptive CNN with an MLP head separates normal from stressful events directly from raw PPG "
                          "signals of the WESAD dataset, with 96.7% accuracy.")),
@@ -701,8 +701,10 @@ def pubcard(p):
     fig = (f'<a class="pfig" href="{link}" target="_blank" rel="noopener">{img}</a>' if link
            else f'<span class="pfig">{img}</span>') + f'<span class="pcap">{cap}</span>'
     if p.get("video"):                                   # the picture becomes a play button that opens the player
+        # "yt" = YouTube id: the player uses YouTube, and the copy in video/ stays as the fallback
+        yt = f' data-yt="{p["yt"]}"' if p.get("yt") else ""
         vtt = f' data-vtt="video/{p["vtt"]}"' if p.get("vtt") else ""
-        fig = (f'<button type="button" class="pfig pvid" data-video="video/{p["video"]}"{vtt} data-title="{p["title"]}" '
+        fig = (f'<button type="button" class="pfig pvid" data-video="video/{p["video"]}"{vtt}{yt} data-title="{p["title"]}" '
                f'aria-label="Play video: {p["title"]}"><img src="img/pubs/{p["poster"]}" alt="" loading="lazy">'
                f'<i class="pplay" aria-hidden="true"></i><span class="plen">{p["vlen"]}</span></button>'
                f'<span class="pcap">{p["vnote"]}</span>')
